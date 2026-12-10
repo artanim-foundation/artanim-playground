@@ -1,0 +1,339 @@
+<!-- MJCF created from FBX. Converted to hinge joints from FBX ball joints. --><!-- Actuator hints from HumEnv https://github.com/facebookresearch/humenv/blob/main/humenv/assets/robot.xml `robot_july5_mpd_kp3_kd2.xml` --><!-- Defined collisions are: floor-feet, floor-femurs, each feet, each femurs, hands-legs --><mujoco model="LL">
+  <compiler angle="degree" coordinate="local" autolimits="true"/>
+  <option timestep="0.0080" iterations="5" ls_iterations="8" integrator="implicitfast">
+      <flag eulerdamp="disable"/>
+  </option>
+  <size memory="100M" />
+  <custom>
+    <!-- MuJoCo handles broadphase culling but MJX requires additional parameters. For an approximate version of broadphase, use the experimental custom numeric parameters max_contact_points and max_geom_pairs. max_contact_points caps the number of contact points sent to the solver for each condim type. -->
+    <!-- https://github.com/google-deepmind/mujoco/blob/main/doc/mjx.rst#id123, https://github.com/google-deepmind/mujoco/blob/main/mjx/mujoco/mjx/test_data/shadow_hand/right_hand.xml -->
+    <numeric name="max_contact_points" data="8"/>
+    <numeric name="max_geom_pairs" data="4"/>
+  </custom>
+  <statistic center="0 0 0.7" extent="1.2" meansize="0.04"/>
+  <visual>
+    <headlight diffuse=".8 .8 .8" ambient=".2 .2 .2" specular="1 1 1"/>
+    <rgba force="1 0 0 1"/>
+    <global azimuth="140" elevation="-20" offwidth="1280" offheight="960"/>
+    <map force="0.01"/>  <!-- default: force="0.005" -->
+    <scale framelength="2" forcewidth="0.3" contactwidth="0.5" contactheight="0.2"/>
+    <quality shadowsize="8192"/>
+  </visual>
+  <asset>
+   <texture type="skybox" builtin="gradient" rgb1="1 1 1" rgb2="1 1 1" width="800" height="800"/>  <!-- Playground -->
+   <texture name="body" type="cube" builtin="flat" mark="cross" width="128" height="128" rgb1="0.8 0.6 0.4" rgb2="0.8 0.6 0.4" markrgb="1 1 1" random="0.01" />
+   <material name="body" texture="body" texuniform="true" rgba="0.2 0.5 1.0 1" />  <!-- controller blue -->
+   <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="1 1 1" rgb2="1 1 1" markrgb="0 0 0" width="300" height="300"/>
+   <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0"/>
+  </asset>
+  <default>
+    <geom type="capsule" condim="1" contype="0" conaffinity="0" friction="0.7 0.005 0.0001" solimp=".99 .99 .003" solref="0.015 1" margin="0.001" material="body"/>
+    <joint damping="2" stiffness="2" armature="0.01" limited="true" solimplimit="0 .99 .01" frictionloss="0.1"/>
+    <position kp="3" kv="2" inheritrange="1"/>
+    <site type="sphere" size="0.01" rgba="1 0 0 .25"/>
+  </default>
+  <worldbody>
+    <light name="headlight" mode="trackcom" target="LL.Hips" diffuse=".3 .3 .3" specular="0.3 0.3 0.3" pos="0 0 6" directional="true" castshadow="false"/>
+    <light name="spotlight" mode="trackcom" diffuse=".5 .5 .5" specular="0.3 0.3 0.3" pos="6 6 4" dir="-1 -1 -0.4" cutoff="30"/>
+    <light name="backlight" mode="trackcom" diffuse=".3 .3 .3" specular="0.3 0.3 0.3" pos="0 -6 1" dir="0 1 0" directional="true" castshadow="false"/>
+    <camera name="global" pos="2.5 4 1.4" xyaxes="-0.35 0.8 0 -0.5 0 2" fovy="70"/>
+    <camera name="front" pos="0 3 2.2" xyaxes="-1 0 0 0 -1 2" />  <!-- scripted tracking of root -->
+    <camera name="side" pos="3 0 2.2" xyaxes="0 1 0 -1 0 2" />  <!-- CMU -->
+    <camera name="track" mode="trackcom" target="LL.Hips" pos="2 0.7 1" xyaxes="-0.2 0.8 0 -0.5 0 2" fovy="75"/>
+    <geom name="floor" size="0 0 0.01" type="plane" material="groundplane"/>
+    <body name="LL.Hips" pos="0.0000 0.0000 0.6935" quat="0.0000 -0.0000 0.7071 0.7071" >
+      <freejoint name="freejoint"/>
+      <site name="root" quat="0.0000 0.0000 -0.7071 -0.7071"/>
+      <geom name="LL.Hips" type="sphere" size="0.02" rgba="0.5 0.5 0.5 1"/>
+      <body name="LL.Spine" pos="-0.0000 0.0797 0.0000" quat="0.9968 0.0803 0.0000 0.0000" >
+        <geom name="LL.Spine" type="sphere" size="0.0800"/>
+        <body name="LL.Spine1" pos="0.0000 0.1161 -0.0032" quat="0.9977 -0.0671 0.0000 -0.0000" >
+          <joint name="LL.Spine1_x" axis="1 0 0" range="-40 40" actuatorfrcrange="-360 360" stiffness="18.0" damping="60"/>
+          <joint name="LL.Spine1_y" axis="0 1 0" range="-40 40" actuatorfrcrange="-360 360" stiffness="18.0" damping="60"/>
+          <joint name="LL.Spine1_z" axis="0 0 1" range="-40 40" actuatorfrcrange="-360 360" stiffness="18.0" damping="60"/>
+          <geom name="LL.Spine1" type="sphere" size="0.0800"/>
+          <body name="LL.Spine2" pos="0.0000 0.1011 -0.0019" quat="0.9990 -0.0436 -0.0000 -0.0000" >
+            <geom name="LL.Spine2" type="sphere" size="0.0800"/>
+            <body name="LL.Neck" pos="0.0000 0.1507 -0.0134" quat="0.9990 -0.0436 -0.0000 -0.0000" >
+              <geom name="LL.Neck" size="0.0300 0.0306" pos="0 0.0306 0" quat="0.7071 0.7071 0.0000 0.0000" />
+              <body name="LL.Head" pos="0.0000 0.0609 -0.0064" quat="0.9990 0.0436 0.0000 0.0000" >
+                <joint name="LL.Head_x" axis="1 0 0" range="-90 90" actuatorfrcrange="-144 144" stiffness="3.6" damping="12"/>
+                <joint name="LL.Head_y" axis="0 1 0" range="-90 90" actuatorfrcrange="-144 144" stiffness="3.6" damping="12"/>
+                <joint name="LL.Head_z" axis="0 0 1" range="-90 90" actuatorfrcrange="-144 144" stiffness="3.6" damping="12"/>
+                <geom name="LL.Head" size="0.0700 0.0306" pos="0 0.0306 0" quat="0.7071 0.7071 0.0000 0.0000" />
+              </body>
+            </body>
+            <body name="LL.RightShoulder" pos="0.0000 0.0934 -0.0032" quat="0.7063 0.0341 0.0341 -0.7063" >
+              <joint name="LL.RightShoulder_x" axis="1 0 0" range="-20 20" actuatorfrcrange="-240 240" stiffness="50" damping="20"/>
+              <joint name="LL.RightShoulder_z" axis="0 0 1" range="-20 20" actuatorfrcrange="-240 240" stiffness="50" damping="20"/>
+              <geom name="LL.RightShoulder" size="0.0500 0.0649" pos="0 0.0649 0" quat="0.7071 0.7071 0.0000 0.0000" />
+              <body name="LL.RightArm" pos="-0.0000 0.1298 -0.0000" quat="1.0000 0.0000 0.0000 0.0000" >
+                <joint name="LL.RightArm_x" axis="1 0 0" range="-120 120" actuatorfrcrange="-96 96" stiffness="10" damping="6"/>
+                <joint name="LL.RightArm_y" axis="0 1 0" range="-120 120" actuatorfrcrange="-96 96" stiffness="10" damping="6"/>
+                <joint name="LL.RightArm_z" axis="0 0 1" range="-120 120" actuatorfrcrange="-96 96" stiffness="10" damping="6"/>
+                <geom name="LL.RightArm" size="0.0450 0.1239" pos="0 0.1239 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                <body name="LL.RightForeArm" pos="-0.0000 0.2478 -0.0000" quat="1.0000 0.0000 0.0000 -0.0000" >
+                  <joint name="LL.RightForeArm_x" axis="1 0 0" range="-160 10" actuatorfrcrange="-144 144" damping="5"/>
+                  <geom name="LL.RightForeArm" size="0.0300 0.0958" pos="0 0.0958 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                  <body name="LL.RightHand" pos="-0.0000 0.1915 -0.0000" quat="1.0000 -0.0000 -0.0000 0.0000" >
+                    <geom name="LL.RightHand" size="0.0150 0.0273" pos="0 0.0273 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                    <site name="rhand"/>
+                    <body name="LL.RightHandMiddle1" pos="-0.0000 0.0651 -0.0000" quat="1.0000 0.0000 -0.0000 0.0000" >
+                      <geom name="LL.RightHandMiddle1" size="0.0150 0.0172" pos="0 0.0172 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.RightHandMiddle2" pos="-0.0000 0.0345 -0.0000" quat="1.0000 0.0000 0.0000 -0.0000" >
+                        <geom name="LL.RightHandMiddle2" size="0.0150 0.0115" pos="0 0.0115 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.RightHandMiddle3" pos="-0.0000 0.0230 -0.0000" quat="1.0000 -0.0000 -0.0000 0.0000" >
+                          <geom name="LL.RightHandMiddle3" size="0.0150 0.0115" pos="0 0.0115 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.RightHandRing1" pos="0.0020 0.0588 0.0157" quat="0.9990 0.0450 -0.0000 0.0000" >
+                      <geom name="LL.RightHandRing1" size="0.0150 0.0159" pos="0 0.0159 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.RightHandRing2" pos="0.0000 0.0318 -0.0000" quat="1.0000 -0.0000 0.0000 0.0000" >
+                        <geom name="LL.RightHandRing2" size="0.0150 0.0113" pos="0 0.0113 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.RightHandRing3" pos="0.0000 0.0225 -0.0000" quat="1.0000 -0.0000 -0.0000 0.0000" >
+                          <geom name="LL.RightHandRing3" size="0.0150 0.0113" pos="0 0.0113 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.RightHandPinky1" pos="0.0039 0.0492 0.0316" quat="0.9940 0.1098 -0.0000 -0.0000" >
+                      <geom name="LL.RightHandPinky1" size="0.0150 0.0133" pos="0 0.0133 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.RightHandPinky2" pos="-0.0000 0.0265 0.0000" quat="1.0000 -0.0000 0.0000 0.0000" >
+                        <geom name="LL.RightHandPinky2" size="0.0150 0.0081" pos="0 0.0081 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.RightHandPinky3" pos="-0.0000 0.0162 0.0000" quat="1.0000 -0.0000 -0.0000 0.0000" >
+                          <geom name="LL.RightHandPinky3" size="0.0150 0.0081" pos="0 0.0081 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.RightHandIndex1" pos="0.0020 0.0637 -0.0162" quat="0.9990 -0.0450 -0.0000 -0.0000" >
+                      <geom name="LL.RightHandIndex1" size="0.0150 0.0168" pos="0 0.0168 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.RightHandIndex2" pos="0.0000 0.0336 0.0000" quat="1.0000 -0.0000 -0.0000 0.0000" >
+                        <geom name="LL.RightHandIndex2" size="0.0150 0.0099" pos="0 0.0099 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.RightHandIndex3" pos="-0.0000 0.0198 0.0000" quat="1.0000 0.0000 0.0000 0.0000" >
+                          <geom name="LL.RightHandIndex3" size="0.0150 0.0099" pos="0 0.0099 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.RightHandThumb1" pos="0.0078 0.0030 -0.0213" quat="0.9510 -0.1690 -0.2548 0.0453" >
+                      <geom name="LL.RightHandThumb1" size="0.0150 0.0188" pos="0 0.0188 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.RightHandThumb2" pos="0.0000 0.0376 -0.0000" quat="1.0000 -0.0000 0.0000 -0.0000" >
+                        <geom name="LL.RightHandThumb2" size="0.0150 0.0142" pos="0 0.0142 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.RightHandThumb3" pos="0.0000 0.0284 0.0000" quat="1.0000 0.0000 -0.0000 0.0000" >
+                          <geom name="LL.RightHandThumb3" size="0.0150 0.0142" pos="0 0.0142 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="LL.LeftShoulder" pos="0.0000 0.0934 -0.0032" quat="0.7063 0.0341 -0.0341 0.7063" >
+              <joint name="LL.LeftShoulder_x" axis="1 0 0" range="-20 20" actuatorfrcrange="-240 240" stiffness="50" damping="20"/>
+              <joint name="LL.LeftShoulder_z" axis="0 0 1" range="-20 20" actuatorfrcrange="-240 240" stiffness="50" damping="20"/>
+              <geom name="LL.LeftShoulder" size="0.0500 0.0649" pos="0 0.0649 0" quat="0.7071 0.7071 0.0000 0.0000" />
+              <body name="LL.LeftArm" pos="-0.0000 0.1298 -0.0000" quat="1.0000 0.0000 -0.0000 0.0000" >
+                <joint name="LL.LeftArm_x" axis="1 0 0" range="-120 120" actuatorfrcrange="-96 96" stiffness="10" damping="6"/>
+                <joint name="LL.LeftArm_y" axis="0 1 0" range="-120 120" actuatorfrcrange="-96 96" stiffness="10" damping="6"/>
+                <joint name="LL.LeftArm_z" axis="0 0 1" range="-120 120" actuatorfrcrange="-96 96" stiffness="10" damping="6"/>
+                <geom name="LL.LeftArm" size="0.0450 0.1239" pos="0 0.1239 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                <body name="LL.LeftForeArm" pos="-0.0000 0.2478 0.0000" quat="1.0000 -0.0000 0.0000 0.0000" >
+                  <joint name="LL.LeftForeArm_x" axis="1 0 0" range="-160 10" actuatorfrcrange="-144 144" damping="5"/>
+                  <geom name="LL.LeftForeArm" size="0.0300 0.0958" pos="0 0.0958 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                  <body name="LL.LeftHand" pos="0.0000 0.1915 -0.0000" quat="1.0000 -0.0000 0.0000 0.0000" >
+                    <geom name="LL.LeftHand" size="0.0150 0.0272" pos="0 0.0272 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                    <site name="lhand"/>
+                    <body name="LL.LeftHandMiddle1" pos="0.0000 0.0661 -0.0000" quat="1.0000 0.0000 -0.0000 -0.0000" >
+                      <geom name="LL.LeftHandMiddle1" size="0.0150 0.0174" pos="0 0.0174 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.LeftHandMiddle2" pos="-0.0000 0.0349 -0.0000" quat="1.0000 0.0000 -0.0000 0.0000" >
+                        <geom name="LL.LeftHandMiddle2" size="0.0150 0.0115" pos="0 0.0115 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.LeftHandMiddle3" pos="0.0000 0.0231 0.0000" quat="1.0000 -0.0000 0.0000 -0.0000" >
+                          <geom name="LL.LeftHandMiddle3" size="0.0150 0.0115" pos="0 0.0115 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.LeftHandRing1" pos="-0.0020 0.0598 0.0141" quat="0.9990 0.0450 -0.0000 0.0000" >
+                      <geom name="LL.LeftHandRing1" size="0.0150 0.0161" pos="0 0.0161 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.LeftHandRing2" pos="0.0000 0.0323 0.0000" quat="1.0000 0.0000 -0.0000 0.0000" >
+                        <geom name="LL.LeftHandRing2" size="0.0150 0.0113" pos="0 0.0113 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.LeftHandRing3" pos="0.0000 0.0225 -0.0000" quat="1.0000 -0.0000 0.0000 0.0000" >
+                          <geom name="LL.LeftHandRing3" size="0.0150 0.0113" pos="0 0.0113 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.LeftHandPinky1" pos="-0.0039 0.0503 0.0285" quat="0.9940 0.1098 -0.0000 0.0000" >
+                      <geom name="LL.LeftHandPinky1" size="0.0150 0.0133" pos="0 0.0133 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.LeftHandPinky2" pos="-0.0000 0.0266 -0.0000" quat="1.0000 0.0000 0.0000 0.0000" >
+                        <geom name="LL.LeftHandPinky2" size="0.0150 0.0083" pos="0 0.0083 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.LeftHandPinky3" pos="0.0000 0.0167 -0.0000" quat="1.0000 -0.0000 -0.0000 -0.0000" >
+                          <geom name="LL.LeftHandPinky3" size="0.0150 0.0083" pos="0 0.0083 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.LeftHandIndex1" pos="-0.0020 0.0652 -0.0146" quat="0.9990 -0.0450 -0.0000 -0.0000" >
+                      <geom name="LL.LeftHandIndex1" size="0.0150 0.0170" pos="0 0.0170 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.LeftHandIndex2" pos="-0.0000 0.0339 -0.0000" quat="1.0000 0.0000 0.0000 0.0000" >
+                        <geom name="LL.LeftHandIndex2" size="0.0150 0.0101" pos="0 0.0101 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.LeftHandIndex3" pos="0.0000 0.0202 0.0000" quat="1.0000 -0.0000 -0.0000 0.0000" >
+                          <geom name="LL.LeftHandIndex3" size="0.0150 0.0101" pos="0 0.0101 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                    <body name="LL.LeftHandThumb1" pos="-0.0078 0.0031 -0.0179" quat="0.9510 -0.1690 0.2548 -0.0453" >
+                      <geom name="LL.LeftHandThumb1" size="0.0150 0.0201" pos="0 0.0201 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                      <body name="LL.LeftHandThumb2" pos="0.0000 0.0402 -0.0000" quat="1.0000 0.0000 0.0000 -0.0000" >
+                        <geom name="LL.LeftHandThumb2" size="0.0150 0.0142" pos="0 0.0142 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        <body name="LL.LeftHandThumb3" pos="0.0000 0.0284 -0.0000" quat="1.0000 -0.0000 -0.0000 0.0000" >
+                          <geom name="LL.LeftHandThumb3" size="0.0150 0.0142" pos="0 0.0142 0" quat="0.7071 0.7071 0.0000 0.0000" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LL.RightUpLeg" pos="0.0623 0.0000 -0.0000" quat="0.0000 1.0000 -0.0000 -0.0000" >
+        <joint name="LL.RightUpLeg_x" axis="1 0 0" range="-140 140" actuatorfrcrange="-360 360" stiffness="10" damping="15"/>
+        <joint name="LL.RightUpLeg_y" axis="0 1 0" range="-140 140" actuatorfrcrange="-360 360" stiffness="10" damping="15"/>
+        <joint name="LL.RightUpLeg_z" axis="0 0 1" range="-140 140" actuatorfrcrange="-360 360" stiffness="10" damping="15"/>
+        <geom type="box" name="LL.RightUpLeg" size="0.0700 0.0700 0.1740" pos="0 0.1740 0" quat="0.7071 0.7071 0.0000 0.0000" />
+        <body name="LL.RightLeg" pos="0.0000 0.3479 -0.0000" quat="0.9991 -0.0417 0.0000 -0.0000" >
+          <joint name="LL.RightLeg_x" axis="1 0 0" range="-160 10" actuatorfrcrange="-360 360" damping="8"/>
+          <geom type="box" name="LL.RightLeg" size="0.0500 0.0500 0.1576" pos="0 0.1576 0" quat="0.7071 0.7071 0.0000 0.0000" />
+          <body name="LL.RightFoot" pos="-0.0000 0.3151 -0.0000" quat="0.7317 0.6817 -0.0000 0.0000" >
+            <joint name="LL.RightFoot_rx" axis="1 0 0" range="-60 60" actuatorfrcrange="-180 180" stiffness="10" damping="6"/>
+            <joint name="LL.RightFoot_rz" axis="0 0 1" range="-70 70" actuatorfrcrange="-180 180" stiffness="10" damping="6"/>
+            <geom type="box" name="LL.RightFoot" size="0.0500 0.0150 0.0646" pos="0 0.0646 0" quat="0.7071 0.7071 0.0000 0.0000" />
+            <site name="rfoot"/>
+            <body name="LL.RightToeBase" pos="0.0000 0.1292 0.0000" quat="0.9988 0.0484 -0.0000 -0.0000" >
+              <geom type="box" name="LL.RightToeBase" size="0.0250 0.0150 0.0646" pos="0 0.0646 0" quat="0.7071 0.7071 0.0000 0.0000" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LL.LeftUpLeg" pos="-0.0623 0.0000 0.0000" quat="0.0000 1.0000 -0.0000 -0.0000" >
+        <joint name="LL.LeftUpLeg_x" axis="1 0 0" range="-140 140" actuatorfrcrange="-360 360" stiffness="10" damping="15"/>
+        <joint name="LL.LeftUpLeg_y" axis="0 1 0" range="-140 140" actuatorfrcrange="-360 360" stiffness="10" damping="15"/>
+        <joint name="LL.LeftUpLeg_z" axis="0 0 1" range="-140 140" actuatorfrcrange="-360 360" stiffness="10" damping="15"/>
+        <geom type="box" name="LL.LeftUpLeg" size="0.0700 0.0700 0.1740" pos="0 0.1740 0" quat="0.7071 0.7071 0.0000 0.0000" />
+        <body name="LL.LeftLeg" pos="0.0000 0.3479 -0.0000" quat="0.9991 -0.0417 0.0000 -0.0000" >
+          <joint name="LL.LeftLeg_x" axis="1 0 0" range="-160 10" actuatorfrcrange="-360 360" damping="8"/>
+          <geom type="box" name="LL.LeftLeg" size="0.0500 0.0500 0.1576" pos="0 0.1576 0" quat="0.7071 0.7071 0.0000 0.0000" />
+          <body name="LL.LeftFoot" pos="-0.0000 0.3151 0.0000" quat="0.7317 0.6817 -0.0000 0.0000" >
+            <joint name="LL.LeftFoot_rx" axis="1 0 0" range="-60 60" actuatorfrcrange="-180 180" stiffness="10" damping="6"/>
+            <joint name="LL.LeftFoot_rz" axis="0 0 1" range="-70 70" actuatorfrcrange="-180 180" stiffness="10" damping="6"/>
+            <geom type="box" name="LL.LeftFoot" size="0.0500 0.0150 0.0646" pos="0 0.0646 0" quat="0.7071 0.7071 0.0000 0.0000" />
+            <site name="lfoot"/>
+            <body name="LL.LeftToeBase" pos="0.0000 0.1292 -0.0000" quat="0.9988 0.0484 -0.0000 -0.0000" >
+              <geom type="box" name="LL.LeftToeBase" size="0.0250 0.0150 0.0646" pos="0 0.0646 0" quat="0.7071 0.7071 0.0000 0.0000" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="LL.Hips_target" mocap="true">
+      <geom name="LL.Hips_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.Spine1_target" mocap="true">
+      <geom name="LL.Spine1_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.Head_target" mocap="true">
+      <geom name="LL.Head_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.RightArm_target" mocap="true">
+      <geom name="LL.RightArm_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.RightForeArm_target" mocap="true">
+      <geom name="LL.RightForeArm_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.LeftArm_target" mocap="true">
+      <geom name="LL.LeftArm_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.LeftForeArm_target" mocap="true">
+      <geom name="LL.LeftForeArm_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.RightUpLeg_target" mocap="true">
+      <geom name="LL.RightUpLeg_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.RightLeg_target" mocap="true">
+      <geom name="LL.RightLeg_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.RightFoot_target" mocap="true">
+      <geom name="LL.RightFoot_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.LeftUpLeg_target" mocap="true">
+      <geom name="LL.LeftUpLeg_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.LeftLeg_target" mocap="true">
+      <geom name="LL.LeftLeg_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+    <body name="LL.LeftFoot_target" mocap="true">
+      <geom name="LL.LeftFoot_target" type="box" size="0.02 0.02 0.02" rgba="1 0 0 0.8"/>
+    </body>
+  </worldbody>
+  <contact>
+    <pair geom1="LL.RightFoot" geom2="floor" name="LL.RightFoot_floor" />
+    <pair geom1="LL.LeftFoot" geom2="floor" name="LL.LeftFoot_floor" />
+    <pair geom1="LL.LeftFoot" geom2="LL.RightFoot" name="LL.LeftFoot_LL.RightFoot" />
+  </contact>
+  <actuator>
+    <position name="LL.Spine1_x" joint="LL.Spine1_x" kp="180" kv="18"/>
+    <position name="LL.Spine1_y" joint="LL.Spine1_y" kp="180" kv="18"/>
+    <position name="LL.Spine1_z" joint="LL.Spine1_z" kp="180" kv="18"/>
+    <position name="LL.Head_x" joint="LL.Head_x" kp="36" kv="1.5"/>
+    <position name="LL.Head_y" joint="LL.Head_y" kp="36" kv="1.5"/>
+    <position name="LL.Head_z" joint="LL.Head_z" kp="36" kv="1.5"/>
+    <position name="LL.RightShoulder_x" joint="LL.RightShoulder_x" kp="120" kv="2"/>
+    <position name="LL.RightShoulder_z" joint="LL.RightShoulder_z" kp="120" kv="2"/>
+    <position name="LL.RightArm_x" joint="LL.RightArm_x" kp="48" kv="1.6"/>
+    <position name="LL.RightArm_y" joint="LL.RightArm_y" kp="48" kv="1.6"/>
+    <position name="LL.RightArm_z" joint="LL.RightArm_z" kp="48" kv="1.6"/>
+    <position name="LL.RightForeArm_x" joint="LL.RightForeArm_x" kp="72" kv="0.8"/>
+    <position name="LL.LeftShoulder_x" joint="LL.LeftShoulder_x" kp="120" kv="2"/>
+    <position name="LL.LeftShoulder_z" joint="LL.LeftShoulder_z" kp="120" kv="2"/>
+    <position name="LL.LeftArm_x" joint="LL.LeftArm_x" kp="48" kv="1.6"/>
+    <position name="LL.LeftArm_y" joint="LL.LeftArm_y" kp="48" kv="1.6"/>
+    <position name="LL.LeftArm_z" joint="LL.LeftArm_z" kp="48" kv="1.6"/>
+    <position name="LL.LeftForeArm_x" joint="LL.LeftForeArm_x" kp="72" kv="0.8"/>
+    <position name="LL.RightUpLeg_x" joint="LL.RightUpLeg_x" kp="180" kv="2"/>
+    <position name="LL.RightUpLeg_y" joint="LL.RightUpLeg_y" kp="180" kv="2"/>
+    <position name="LL.RightUpLeg_z" joint="LL.RightUpLeg_z" kp="180" kv="2"/>
+    <position name="LL.RightLeg_x" joint="LL.RightLeg_x" kp="180" kv="2"/>
+    <position name="LL.RightFoot_rx" joint="LL.RightFoot_rx" kp="90" kv="2"/>
+    <position name="LL.RightFoot_rz" joint="LL.RightFoot_rz" kp="90" kv="2"/>
+    <position name="LL.LeftUpLeg_x" joint="LL.LeftUpLeg_x" kp="180" kv="2"/>
+    <position name="LL.LeftUpLeg_y" joint="LL.LeftUpLeg_y" kp="180" kv="2"/>
+    <position name="LL.LeftUpLeg_z" joint="LL.LeftUpLeg_z" kp="180" kv="2"/>
+    <position name="LL.LeftLeg_x" joint="LL.LeftLeg_x" kp="180" kv="2"/>
+    <position name="LL.LeftFoot_rx" joint="LL.LeftFoot_rx" kp="90" kv="2"/>
+    <position name="LL.LeftFoot_rz" joint="LL.LeftFoot_rz" kp="90" kv="2"/>
+  </actuator>
+  <sensor>
+    <gyro site="root" name="gyro"/>
+    <velocimeter site="root" name="local_linvel"/>
+    <accelerometer site="root" name="accelerometer"/>
+    <framezaxis objtype="site" objname="root" name="upvector"/>
+    <framexaxis objtype="site" objname="root" name="forwardvector"/>
+    <framelinvel objtype="site" objname="root" name="global_linvel"/>
+    <frameangvel objtype="site" objname="root" name="global_angvel"/>
+    <framepos objtype="site" objname="root" name="position"/>
+    <framequat objtype="site" objname="root" name="orientation"/>
+    <framelinvel objtype="site" objname="lfoot" name="lfoot_global_linvel"/>
+    <framelinvel objtype="site" objname="rfoot" name="rfoot_global_linvel"/>
+    <framexaxis objtype="site" objname="lfoot" name="lfoot_upvector"/>
+    <framexaxis objtype="site" objname="rfoot" name="rfoot_upvector"/>
+    <framepos objtype="site" objname="lfoot" name="lfoot_pos"/>
+    <framepos objtype="site" objname="rfoot" name="rfoot_pos"/>
+    <force name="lfoot_force" site="lfoot"/>
+    <force name="rfoot_force" site="rfoot"/>
+    <contact name="right_foot_left_foot_found" geom1="LL.RightFoot" geom2="LL.LeftFoot" reduce="mindist" num="1" data="found"/>
+    <contact name="left_foot_right_shin_found" geom1="LL.LeftFoot" geom2="LL.RightUpLeg" reduce="mindist" num="1" data="found"/>
+    <contact name="right_foot_left_shin_found" geom1="LL.RightFoot" geom2="LL.LeftUpLeg" reduce="mindist" num="1" data="found"/>
+    <contact name="left_hand_left_thigh_found" geom1="LL.LeftHand" geom2="LL.LeftLeg" reduce="mindist" num="1" data="found"/>
+    <contact name="right_hand_right_thigh_found" geom1="LL.RightHand" geom2="LL.RightLeg" reduce="mindist" num="1" data="found"/>
+    <contact name="lfoot_floor_found" geom1="LL.LeftFoot" geom2="floor" reduce="mindist" num="1" data="found"/>
+    <contact name="rfoot_floor_found" geom1="LL.RightFoot" geom2="floor" reduce="mindist" num="1" data="found"/>
+  </sensor>
+</mujoco>

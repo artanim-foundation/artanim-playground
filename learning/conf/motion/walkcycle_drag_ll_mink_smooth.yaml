@@ -1,0 +1,8 @@
+# WalkCycle Drag LL (FBX Mink) — loop-smoothed variant
+# Smoothed with 10-frame cosine blend (vel_ratio 2.89× → 0.43×)
+
+mjcf_file: data/LL/20251002_WalkCycleDrag_LL_mink.xml
+ref_data: data/LL/20251002_WalkCycleDrag_LL_mink_smooth.csv
+
+naconmax: 65536
+njmax: 480

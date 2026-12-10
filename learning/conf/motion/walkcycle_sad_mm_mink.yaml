@@ -1,0 +1,7 @@
+# WalkCycle Sad MM (FBX Mink) motion configuration
+
+mjcf_file: data/MM/20251001_WalkCycleNeutral_MM_mink.xml
+ref_data: data/MM/20251007_WalkCycleSad_MM_mink.csv
+
+naconmax: 65536
+njmax: 480

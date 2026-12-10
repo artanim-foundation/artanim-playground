@@ -1,0 +1,6 @@
+[submodule "unity_physics_controller"]
+	path = unity_physics_controller
+	url = https://github.com/artanim-foundation/trained-in-MJX.git
+[submodule "animations"]
+	path = animations
+	url = https://github.com/artanim-foundation/artanim-playground-animations.git

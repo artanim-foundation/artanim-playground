@@ -1,0 +1,8 @@
+# WalkCycle Neutral LL (FBX Mink) — loop-smoothed variant
+# Smoothed with 10-frame cosine blend (vel_ratio 2.45× → 2.72×)
+
+mjcf_file: data/LL/20251001_WalkCycleNeutral_LL_mink.xml
+ref_data: data/LL/20251001_WalkCycleNeutral_LL_mink_smooth.csv
+
+naconmax: 65536
+njmax: 480

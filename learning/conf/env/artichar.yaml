@@ -1,0 +1,37 @@
+# Artichar environment configuration
+# Ported from mujoco_playground/_src/locomotion/artichar/imitation.py
+
+# Environment identification
+name: ArticharDeepMimicImitationFlatTerrain
+impl: warp  # jax or warp (warp faster on RTX GPUs)
+task: flat_terrain
+
+# Simulation parameters
+ctrl_dt: 0.032      # Control frequency ~31Hz, 4 substeps per control (matches DM P6, Unity-validated via cef-from-ctrl_dt fix)
+sim_dt: 0.008       # Simulation at 125Hz
+iterations: 5       # Solver iterations (G1: 3)
+ls_iterations: 8    # Line search iterations (G1: 5)
+integrator: mjINT_IMPLICITFAST  # G1: mjINT_EULER
+
+# Episode parameters
+episode_length: 1000
+action_repeat: 1
+action_scale: 0.6   # G1: 0.5, H1Gait: 0.6
+residual_ctrl: false  # G1: false, must reduce action_scale with residual_ctrl
+
+# History buffers
+obs_history_len: 3
+action_history_len: 3
+
+# Joint limits
+soft_joint_pos_limit_factor: 0.95
+
+# Model files (each motion config overrides them)
+mjcf_file: data/MM/20251001_WalkCycleNeutral_MM_mink.xml
+ref_data: data/MM/20251001_WalkCycleNeutral_MM_mink.csv
+convert_ball_joints_to_hinge: true
+include_cvel: true  # Set false to exclude end-effector cvel from observations
+
+# Memory allocation for GPU
+naconmax: 65536    # 8 * 8192 for FBX without spine/hands
+njmax: 480        # (47-7) * 2 + 100 * 4 for FBX

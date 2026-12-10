@@ -1,0 +1,18 @@
+Artanim Playground
+Copyright 2025-2026 Artanim Foundation
+
+This product includes software developed by Google DeepMind
+(MuJoCo Playground, Apache-2.0) and The Brax Authors (Apache-2.0).
+
+modular_agents_envs/Runtime/Scripts/Utils.cs: Balint Hodossy, modular-agents (Apache-2.0).
+modular_agents_envs/Runtime/Plugins/DebugGUI: Isar Arason (WeaverDev), DebugGUIGraph (MIT).
+modular_agents_envs/Runtime/Scripts/SmoothFollow.cs: derived from Unity Standard Assets
+(Unity Companion License).
+AMP/ADD losses follow MimicKit (Apache-2.0) and amp-rsl-rl (BSD-3-Clause).
+Actuator gains in mjcf_tools/fbx2mj_mink.py follow HumEnv (CC BY-NC 4.0).
+
+35_18_CMU_jogging.fbx: The data used in this project was obtained from
+mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+Motion capture, derived data and trained policies: Artanim Foundation,
+CC BY-NC 4.0. See LICENSES.md.

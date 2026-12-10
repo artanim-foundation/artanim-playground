@@ -1,0 +1,82 @@
+# Release config: DeepMimic on LL skeleton (DOCUMENTATION ONLY)
+# =============================================================
+#
+# Canonical per-motion DeepMimic-LL training. DeepMimic is trained via
+# `train_artichar_ppo.py` which uses absl flags, NOT Hydra — this file is a
+# reproducibility manifest, not a Hydra-loadable config.
+#
+# LL uses *smoothed* reference motions (`_smooth.csv`) because the raw LL
+# retarget has some 125-Hz noise in the finger/toe joints that destabilizes
+# training on the thinner LL skeleton. Smoothing was validated not to change
+# macro-motion fidelity.
+#
+# Train one motion:
+#   CUDA_VISIBLE_DEVICES=1 uv run learning/train_artichar_ppo.py \
+#     --env_name=ArticharDeepMimicImitationFlatTerrain \
+#     --mjcf_file=data/LL/20251001_WalkCycleNeutral_LL_mink.xml \
+#     --ref_data=data/LL/20251001_WalkCycleNeutral_LL_mink_smooth.csv \
+#     --num_timesteps=100000000 --num_envs=512 --suffix=P6-DM-LL-Neutral-100M --seed=42
+
+env_name: ArticharDeepMimicImitationFlatTerrain
+
+# ── MJCF variant ──────────────────────────────────────────────────────────
+# P6 = "fix_stiffness" — +4.8% imPos on MM, retrain in progress for LL.
+# Until P6-LL runs are trained, validation/experiments_config.py points at
+# the pre-P6 2026-03-19 release runs (orbax pruned — relies on ONNX bridge).
+mjcf_variant: P6_fix_stiffness
+mjcf_dir: data/LL
+
+# Reference motion CSVs (SMOOTHED — LL-specific requirement)
+ref_data_dir: data/LL
+ref_data_suffix: _smooth.csv
+
+# ── PPO hyperparameters (identical to DM-MM) ──────────────────────────────
+ppo:
+  num_timesteps: 100_000_000
+  num_envs: 512
+  num_evals: 10
+  learning_rate: 0.0003
+  reward_scaling: 1.0
+  unroll_length: 20
+  num_minibatches: 32
+  num_updates_per_batch: 4
+  batch_size: 256
+  episode_length: 1000
+  entropy_cost: 0.005
+  discounting: 0.97
+  policy_hidden_layer_sizes: [512, 256, 128]
+  value_hidden_layer_sizes:  [512, 256, 128]
+
+# ── Per-motion motion stems (P6 MJCF + _smooth.csv) ──────────────────────
+# Currently the canonical release runs used in paper figures are the
+# pre-P6 2026-03-19 releases — orbax was pruned before we began saving
+# reference_metrics.json. P6 retrain pending; update experiments_config.py
+# once those are in place.
+motions:
+  - {name: Neutral, stem: 20251001_WalkCycleNeutral_LL_mink}
+  - {name: Angry,   stem: 20251002_WalkCycleAngry_LL_mink}
+  - {name: Drag,    stem: 20251002_WalkCycleDrag_LL_mink}
+  - {name: Fashion, stem: 20251002_WalkCycleFashion_LL_mink}
+  - {name: Happy,   stem: 20251002_WalkCycleHappy_LL_mink}
+  - {name: Relaxed, stem: 20251002_WalkCycleRelaxed_LL_mink}
+  - {name: Sad,     stem: 20251008_WalkCycleSad_LL_mink}
+  - {name: Wounded, stem: 20251008_WalkCycleWounded_LL_mink}
+
+# ── Current canonical runs (2026-03-19 release, pre-P6) ──────────────────
+# These are what validation/experiments_config.py DM-LL points at. Orbax
+# pruned → paper figures rely on the ONNX bridge in validation/mjx_rollout_onnx.py.
+# Re-point to new P6 runs once retrain completes.
+current_runs:
+  - ArticharDeepMimicImitationFlatTerrain-20260319-182757-release-DM-LL-WalkCycleNeutral
+  - ArticharDeepMimicImitationFlatTerrain-20260319-185945-release-DM-LL-WalkCycleAngry
+  - ArticharDeepMimicImitationFlatTerrain-20260319-192927-release-DM-LL-WalkCycleDrag
+  - ArticharDeepMimicImitationFlatTerrain-20260319-195055-release-DM-LL-WalkCycleFashion
+  - ArticharDeepMimicImitationFlatTerrain-20260319-201200-release-DM-LL-WalkCycleHappy
+  - ArticharDeepMimicImitationFlatTerrain-20260319-203254-release-DM-LL-WalkCycleRelaxed
+  - ArticharDeepMimicImitationFlatTerrain-20260319-205347-release-DM-LL-WalkCycleSad
+  - ArticharDeepMimicImitationFlatTerrain-20260319-211529-release-DM-LL-WalkCycleWounded
+
+# ── Validation (after training) ───────────────────────────────────────────
+# uv run validation/mjx_rollout_orbax.py logs/<run>       # after P6 LL retrain
+# uv run validation/run_validation_pipeline.py logs/<run> # ONNX + CPU + Unity + report
+# uv run validation/deepmimic/compare_ref.py --category DM-LL  # fidelity CSVs

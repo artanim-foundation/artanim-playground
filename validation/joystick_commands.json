@@ -1,0 +1,10 @@
+[
+  {"t": 0.0,  "command": [1.0, 0.0, 0.0],  "label": "forward"},
+  {"t": 3.0,  "command": [0.0, 0.5, 0.0],  "label": "strafe_right"},
+  {"t": 6.0,  "command": [-0.5, 0.0, 0.0], "label": "backward"},
+  {"t": 9.0,  "command": [0.0, 0.0, 1.0],  "label": "turn_left"},
+  {"t": 12.0, "command": [0.0, 0.0, 0.0],  "label": "stop"},
+  {"t": 15.0, "command": [0.8, 0.3, 0.5],  "label": "combined_1"},
+  {"t": 18.0, "command": [1.0, 0.0, -0.5], "label": "forward_turn"},
+  {"t": 21.0, "command": [0.0, -0.3, 1.0], "label": "strafe_turn"}
+]

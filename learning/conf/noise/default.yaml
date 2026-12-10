@@ -1,0 +1,13 @@
+# Observation noise configuration
+# Ported from mujoco_playground/_src/locomotion/artichar/imitation.py
+
+# Master noise level (0.0 to disable all noise)
+level: 1.0
+
+# Per-observation noise scales
+scales:
+  joint_pos: 0.01   # ~0.57deg. G1: 0.03, H1Gait: 0.01, SpotGait: 0.05
+  joint_vel: 0.02   # ~0.57deg/s. G1, H1Gait: 1.5
+  gravity: 0.02     # G1, H1Gait: 0.05, SpotGait: 0.03
+  linvel: 0.02      # G1: 0.1
+  gyro: 0.1         # ~5.7deg/s. G1, H1Gait: 0.2, SpotGait: 0.1

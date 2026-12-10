@@ -1,0 +1,13 @@
+{
+  "name": "artanim-web-viewer",
+  "private": true,
+  "type": "module",
+  "description": "Test-only dependencies. The viewer itself loads the same versions from a CDN (see index.html).",
+  "scripts": {
+    "test": "node tests/parity.mjs"
+  },
+  "devDependencies": {
+    "@mujoco/mujoco": "3.16.0",
+    "onnxruntime-web": "1.30.0"
+  }
+}

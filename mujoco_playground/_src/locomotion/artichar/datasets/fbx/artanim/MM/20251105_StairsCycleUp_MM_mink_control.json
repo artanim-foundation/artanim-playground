@@ -1,0 +1,591 @@
+{
+ "mjcf": "mujoco_playground/_src/locomotion/artichar/datasets/fbx/artanim/MM/20251105_StairsCycleUp_MM_mink.xml",
+ "csv": "mujoco_playground/_src/locomotion/artichar/datasets/fbx/artanim/MM/20251105_StairsCycleUp_MM_mink.csv",
+ "action_scale": 0.1,
+ "bound": 2.0,
+ "trim": 0,
+ "pos_unit": 0.1,
+ "vel_unit": 0.2,
+ "leg_keys": [
+  "UpLeg",
+  "Leg_",
+  "Foot",
+  "Toe"
+ ],
+ "actuators": [
+  "MM.Spine_x",
+  "MM.Spine_y",
+  "MM.Spine_z",
+  "MM.Spine1_x",
+  "MM.Spine1_y",
+  "MM.Spine1_z",
+  "MM.Spine2_x",
+  "MM.Spine2_y",
+  "MM.Spine2_z",
+  "MM.Neck_x",
+  "MM.Neck_y",
+  "MM.Neck_z",
+  "MM.Head_x",
+  "MM.Head_y",
+  "MM.Head_z",
+  "MM.RightShoulder_x",
+  "MM.RightShoulder_z",
+  "MM.RightArm_x",
+  "MM.RightArm_y",
+  "MM.RightArm_z",
+  "MM.RightForeArm_x",
+  "MM.RightForeArm_z",
+  "MM.RightHand_x",
+  "MM.RightHand_y",
+  "MM.RightHand_z",
+  "MM.LeftShoulder_x",
+  "MM.LeftShoulder_z",
+  "MM.LeftArm_x",
+  "MM.LeftArm_y",
+  "MM.LeftArm_z",
+  "MM.LeftForeArm_x",
+  "MM.LeftForeArm_z",
+  "MM.LeftHand_x",
+  "MM.LeftHand_y",
+  "MM.LeftHand_z",
+  "MM.RightUpLeg_x",
+  "MM.RightUpLeg_y",
+  "MM.RightUpLeg_z",
+  "MM.RightLeg_x",
+  "MM.RightFoot_x",
+  "MM.RightFoot_z",
+  "MM.RightToeBase_x",
+  "MM.LeftUpLeg_x",
+  "MM.LeftUpLeg_y",
+  "MM.LeftUpLeg_z",
+  "MM.LeftLeg_x",
+  "MM.LeftFoot_x",
+  "MM.LeftFoot_z",
+  "MM.LeftToeBase_x"
+ ],
+ "plant": "mujoco_playground/_src/locomotion/artichar/datasets/fbx/artanim/MM/MM_plant.json",
+ "ctrl_widened_deg": {
+  "MM.Spine1_x": 4.6,
+  "MM.RightArm_z": 26.0,
+  "MM.RightForeArm_z": 0.1,
+  "MM.RightHand_x": 12.0,
+  "MM.RightHand_z": 22.9,
+  "MM.LeftForeArm_z": 13.8,
+  "MM.LeftHand_x": 16.6,
+  "MM.LeftHand_z": 22.4,
+  "MM.RightFoot_z": 23.5,
+  "MM.RightToeBase_x": 15.2,
+  "MM.LeftFoot_z": 17.0
+ },
+ "kp": [
+  240.0,
+  240.0,
+  240.0,
+  240.0,
+  240.0,
+  240.0,
+  240.0,
+  240.0,
+  240.0,
+  36.0,
+  36.0,
+  36.0,
+  24.0,
+  24.0,
+  24.0,
+  240.0,
+  240.0,
+  48.0,
+  48.0,
+  48.0,
+  72.0,
+  72.0,
+  26.783,
+  34.017,
+  39.433,
+  240.0,
+  240.0,
+  48.0,
+  48.0,
+  48.0,
+  72.0,
+  72.0,
+  26.783,
+  34.017,
+  39.433,
+  357.333,
+  357.333,
+  357.333,
+  357.333,
+  178.667,
+  178.667,
+  142.933,
+  357.333,
+  357.333,
+  357.333,
+  357.333,
+  178.667,
+  178.667,
+  142.933
+ ],
+ "fingerprint": {
+  "timestep": 0.008,
+  "actuators": {
+   "MM.Spine_x": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine_y": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine_z": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine1_x": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine1_y": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine1_z": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine2_x": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine2_y": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Spine2_z": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.Neck_x": [
+    36.0,
+    0.8,
+    -72.0,
+    72.0
+   ],
+   "MM.Neck_y": [
+    36.0,
+    0.8,
+    -72.0,
+    72.0
+   ],
+   "MM.Neck_z": [
+    36.0,
+    0.8,
+    -72.0,
+    72.0
+   ],
+   "MM.Head_x": [
+    24.0,
+    0.8,
+    -48.0,
+    48.0
+   ],
+   "MM.Head_y": [
+    24.0,
+    0.8,
+    -48.0,
+    48.0
+   ],
+   "MM.Head_z": [
+    24.0,
+    0.8,
+    -48.0,
+    48.0
+   ],
+   "MM.RightShoulder_x": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.RightShoulder_z": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.RightArm_x": [
+    48.0,
+    1.6,
+    -96.0,
+    96.0
+   ],
+   "MM.RightArm_y": [
+    48.0,
+    1.6,
+    -96.0,
+    96.0
+   ],
+   "MM.RightArm_z": [
+    48.0,
+    1.6,
+    -96.0,
+    96.0
+   ],
+   "MM.RightForeArm_x": [
+    72.0,
+    0.8,
+    -144.0,
+    144.0
+   ],
+   "MM.RightForeArm_z": [
+    72.0,
+    0.8,
+    -144.0,
+    144.0
+   ],
+   "MM.RightHand_x": [
+    26.783,
+    1.1952,
+    -160.7,
+    160.7
+   ],
+   "MM.RightHand_y": [
+    34.017,
+    1.3469,
+    -204.1,
+    204.1
+   ],
+   "MM.RightHand_z": [
+    39.433,
+    1.4502,
+    -236.6,
+    236.6
+   ],
+   "MM.LeftShoulder_x": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.LeftShoulder_z": [
+    240.0,
+    4.0,
+    -360.0,
+    360.0
+   ],
+   "MM.LeftArm_x": [
+    48.0,
+    1.6,
+    -96.0,
+    96.0
+   ],
+   "MM.LeftArm_y": [
+    48.0,
+    1.6,
+    -96.0,
+    96.0
+   ],
+   "MM.LeftArm_z": [
+    48.0,
+    1.6,
+    -96.0,
+    96.0
+   ],
+   "MM.LeftForeArm_x": [
+    72.0,
+    0.8,
+    -144.0,
+    144.0
+   ],
+   "MM.LeftForeArm_z": [
+    72.0,
+    0.8,
+    -144.0,
+    144.0
+   ],
+   "MM.LeftHand_x": [
+    26.783,
+    1.1952,
+    -160.7,
+    160.7
+   ],
+   "MM.LeftHand_y": [
+    34.017,
+    1.3469,
+    -204.1,
+    204.1
+   ],
+   "MM.LeftHand_z": [
+    39.433,
+    1.4502,
+    -236.6,
+    236.6
+   ],
+   "MM.RightUpLeg_x": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.RightUpLeg_y": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.RightUpLeg_z": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.RightLeg_x": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.RightFoot_x": [
+    178.667,
+    2.8179,
+    -357.33,
+    357.33
+   ],
+   "MM.RightFoot_z": [
+    178.667,
+    2.8179,
+    -357.33,
+    357.33
+   ],
+   "MM.RightToeBase_x": [
+    142.933,
+    1.1272,
+    -285.87,
+    285.87
+   ],
+   "MM.LeftUpLeg_x": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.LeftUpLeg_y": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.LeftUpLeg_z": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.LeftLeg_x": [
+    357.333,
+    2.8179,
+    -714.67,
+    714.67
+   ],
+   "MM.LeftFoot_x": [
+    178.667,
+    2.8179,
+    -357.33,
+    357.33
+   ],
+   "MM.LeftFoot_z": [
+    178.667,
+    2.8179,
+    -357.33,
+    357.33
+   ],
+   "MM.LeftToeBase_x": [
+    142.933,
+    1.1272,
+    -285.87,
+    285.87
+   ]
+  },
+  "bodies": {
+   "MM.Hips": 5.361651462126582,
+   "MM.Spine": 3.053628059289279,
+   "MM.Spine1": 3.053628059289279,
+   "MM.Spine2": 5.575279762570686,
+   "MM.Neck": 0.7616896108383574,
+   "MM.Head": 2.9484265932960696,
+   "MM.RightShoulder": 2.985769657971739,
+   "MM.RightArm": 2.919063173960517,
+   "MM.RightForeArm": 1.1848097813993428,
+   "MM.RightHand": 0.0614966761940202,
+   "MM.RightHandMiddle1": 0.04495619087286994,
+   "MM.RightHandMiddle2": 0.03392920065876977,
+   "MM.RightHandMiddle3": 0.03392920065876977,
+   "MM.RightHandRing1": 0.04283561583169684,
+   "MM.RightHandRing2": 0.033787828989358226,
+   "MM.RightHandRing3": 0.033787828989358226,
+   "MM.RightHandPinky1": 0.03746349239405828,
+   "MM.RightHandPinky2": 0.0288398205599543,
+   "MM.RightHandPinky3": 0.0288398205599543,
+   "MM.RightHandIndex1": 0.04382521751757761,
+   "MM.RightHandIndex2": 0.03180862561759666,
+   "MM.RightHandIndex3": 0.03180862561759666,
+   "MM.RightHandThumb1": 0.05046968597992003,
+   "MM.RightHandThumb2": 0.03901858075758523,
+   "MM.RightHandThumb3": 0.03901858075758523,
+   "MM.LeftShoulder": 2.985769657971739,
+   "MM.LeftArm": 2.919063173960517,
+   "MM.LeftForeArm": 1.1848097813993428,
+   "MM.LeftHand": 0.06163804786343173,
+   "MM.LeftHandMiddle1": 0.04467344753404685,
+   "MM.LeftHandMiddle2": 0.0340705723281813,
+   "MM.LeftHandMiddle3": 0.0340705723281813,
+   "MM.LeftHandRing1": 0.04269424416228529,
+   "MM.LeftHandRing2": 0.0340705723281813,
+   "MM.LeftHandRing3": 0.0340705723281813,
+   "MM.LeftHandPinky1": 0.03760486406346982,
+   "MM.LeftHandPinky2": 0.02869844889054276,
+   "MM.LeftHandPinky3": 0.02869844889054276,
+   "MM.LeftHandIndex1": 0.04382521751757761,
+   "MM.LeftHandIndex2": 0.03166725394818511,
+   "MM.LeftHandIndex3": 0.03166725394818511,
+   "MM.LeftHandThumb1": 0.04891459761639307,
+   "MM.LeftHandThumb2": 0.03901858075758523,
+   "MM.LeftHandThumb3": 0.03901858075758523,
+   "MM.RightUpLeg": 8.299312864596349,
+   "MM.RightLeg": 3.828554247174762,
+   "MM.RightFoot": 1.30356,
+   "MM.RightToeBase": 0.156342,
+   "MM.LeftUpLeg": 8.299312864596349,
+   "MM.LeftLeg": 3.828554247174762,
+   "MM.LeftFoot": 1.30356,
+   "MM.LeftToeBase": 0.156342
+  },
+  "world_geoms": {
+   "stairs_step1": [
+    -0.4512,
+    1.0743,
+    0.1197,
+    0.4399,
+    0.1264,
+    0.1197,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stairs_step2": [
+    -0.4512,
+    0.8372,
+    0.2395,
+    0.4399,
+    0.1107,
+    0.2395,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "stairs_landing": [
+    -0.4512,
+    0.3898,
+    0.3574,
+    0.4399,
+    0.3367,
+    0.3574,
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "d4_inverse_dynamics": {
+  "worst_root_err_cm": 97.7,
+  "end_err_cm": 97.7,
+  "end_z_gap_cm": 58.7
+ },
+ "cem_feedforward": {
+  "cost": 0.1095,
+  "zero_cost": 0.6711,
+  "success": [
+   1,
+   1,
+   0,
+   1
+  ],
+  "windows": 6,
+  "iters": 30,
+  "max_offset_rad": 0.17
+ },
+ "d4_cem": {
+  "worst_root_err_cm": 5.2,
+  "end_err_cm": 5.2,
+  "end_z_gap_cm": 1.9
+ },
+ "feedback": {
+  "cost": 0.1956,
+  "zero_cost": 0.4177,
+  "success": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "noise": 0.5,
+  "pos_unit": 0.1,
+  "vel_unit": 0.2,
+  "bound": 2.0
+ },
+ "d4_feedback": {
+  "worst_root_err_cm": 3.4,
+  "end_err_cm": 1.4,
+  "end_z_gap_cm": 1.2
+ },
+ "achieved": true,
+ "kick_err_cm": 8.9,
+ "force_headroom": {
+  "MM.RightFoot_x": 3.64,
+  "MM.LeftFoot_x": 3.87,
+  "MM.RightLeg_x": 5.06,
+  "MM.RightToeBase_x": 5.39,
+  "MM.LeftLeg_x": 6.78,
+  "MM.LeftUpLeg_x": 7.4,
+  "MM.RightUpLeg_x": 7.68,
+  "MM.LeftUpLeg_z": 8.54,
+  "MM.LeftToeBase_x": 12.07,
+  "MM.LeftUpLeg_y": 12.37,
+  "MM.RightUpLeg_z": 13.09,
+  "MM.LeftFoot_z": 14.99,
+  "MM.RightFoot_z": 15.14,
+  "MM.RightUpLeg_y": 18.36
+ },
+ "seconds": 88
+}

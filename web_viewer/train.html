@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Train your own policy · Artanim Playground</title>
+  <style>
+    :root { --ink: #1d2027; --muted: #5f6672; --accent: #c2410c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #e9e4dc; }
+    main { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
+    h1 { margin: 0 0 4px; font-size: 24px; }
+    h2 { margin: 28px 0 8px; font-size: 16px; }
+    a { color: var(--accent); }
+    .back { display: inline-block; margin-bottom: 14px; font-size: 13.5px; }
+    .muted { color: var(--muted); }
+    .card { margin: 10px 0; padding: 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.8); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    select, input { width: 100%; margin-top: 4px; padding: 7px; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 8px; background: #fff; font: inherit; font-size: 14px; }
+    pre { position: relative; margin: 8px 0; padding: 12px 14px; border-radius: 10px; background: #1d2027; color: #f3f4f6; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+    pre button { position: absolute; top: 8px; right: 8px; padding: 3px 10px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: 600 12px system-ui, sans-serif; cursor: pointer; }
+    code { font-size: 13px; }
+    .play { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html" data-signed>← Back to the viewer</a>
+  <h1>Train your own policy</h1>
+  <p class="muted">One DeepMimic policy on a Hugging Face GPU, billed to your own account, then played in the viewer.</p>
+
+  <p>A <a href="https://huggingface.co/docs/hub/jobs" target="_blank" rel="noopener">Hugging Face Job</a> rents a GPU
+    by the minute. The job below trains a policy on one of the motion clips of the viewer, checks it with a CPU replay,
+    and pushes it to a model repo of your account. It costs what the GPU costs while the job runs
+    (<a href="https://huggingface.co/pricing" target="_blank" rel="noopener">prices</a>; PRO credits count),
+    and it stops at its timeout at the latest. Nothing is billed to Artanim, nor to anyone else.</p>
+
+  <h2>1. Choose</h2>
+  <div class="card grid">
+    <div><label for="skeleton">Character</label><select id="skeleton"><option>MM</option><option>LL</option></select></div>
+    <div><label for="motion">Motion</label><select id="motion">
+      <option>Neutral</option><option>Angry</option><option>Happy</option><option>Relaxed</option>
+      <option>Wounded</option><option>Drag</option><option>Sad</option><option>Fashion</option></select></div>
+    <div><label for="steps">Training</label><select id="steps">
+      <option value="20000000">20 M, a first try</option>
+      <option value="100000000" selected>100 M, as published</option></select></div>
+    <div><label for="flavor">GPU</label><select id="flavor">
+      <option value="l4x1">L4, $0.80/h</option>
+      <option value="a10g-large">A10G, $1.50/h</option>
+      <option value="l40sx1">L40S, $1.80/h</option>
+      <option value="a100-large">A100, $2.50/h</option></select></div>
+  </div>
+
+  <h2>2. Start the job</h2>
+  <p>Install the <a href="https://huggingface.co/docs/huggingface_hub/guides/cli" target="_blank" rel="noopener">Hugging Face CLI</a>
+    and log in with a token that can write (the job pushes the policy with it). Then run:</p>
+  <pre><span>hf auth login</span></pre>
+  <pre><span id="command"></span></pre>
+  <p class="muted">The job runs <a id="script" href="#" target="_blank" rel="noopener"><code>train_artichar_hf_job.sh</code></a>,
+    stored in this Space: it installs the training code, trains, evaluates and uploads.
+    <code>hf jobs ps</code> lists your jobs, <code>hf jobs logs &lt;id&gt;</code> follows one, <code>hf jobs cancel &lt;id&gt;</code> stops it.</p>
+
+  <h2>3. Play it</h2>
+  <div class="card">
+    <label for="user">Your Hugging Face user name</label>
+    <input id="user" placeholder="user name" autocomplete="off">
+    <p class="muted" style="margin: 8px 0 0">When the job ends, the policy is in the public model repo <code id="repo"></code>
+      (the viewer reads public repos only). Open it in the viewer:</p>
+    <a id="play" class="play" href="#" data-signed>Play it in the viewer</a>
+  </div>
+
+  <h2>Or train on Google Colab</h2>
+  <p>The same training in a notebook, on a Colab GPU (a free T4 works, slower). No Hugging Face account needed.</p>
+  <div class="card">
+    <a id="colab" class="play" href="#" target="_blank" rel="noopener">Open in Colab</a>
+    <p id="upload" class="muted" style="margin: 10px 0 0">Or <a id="notebook" href="../notebooks/train_artichar_colab.ipynb" data-signed download>download the notebook</a>
+      and open it in <a href="https://colab.research.google.com" target="_blank" rel="noopener">Colab</a> with <b>File → Upload notebook</b>.</p>
+    <ol style="margin: 12px 0 0; padding-left: 20px">
+      <li>In Colab: <b>Runtime → Change runtime type → T4 GPU</b> (or L4, A100: faster), then <b>File → Save a copy in Drive</b> to keep your changes.</li>
+      <li>Pick the character, the motion and the steps in the form of the notebook's section 2. The default 20 M steps are a first try; the published policies trained for 100 M.</li>
+      <li><b>Runtime → Run all.</b> The notebook installs the training code, trains, and checks the policy with a CPU replay.</li>
+      <li>At the end it downloads a zip: unzip it and open the folder in the viewer with <b>Open a checkpoint</b>, or drop it on the page.
+        Its last cell can also push the policy to Hugging Face, for the link of step 3.</li>
+    </ol>
+  </div>
+  <h2>Or ask your coding agent</h2>
+  <p>Paste this into Claude Code, Codex, Cursor or another coding agent with a terminal. It asks you where to train
+    (your own NVIDIA GPU or a Hugging Face job), confirms the cost before anything is billed, then trains, checks and hands you the policy.
+    It uses the character and motion chosen in step 1.</p>
+  <pre><span id="prompt"></span></pre>
+  <p class="muted">Agents can also read <a id="llms" href="llms.txt" target="_blank" rel="noopener" data-signed>llms.txt</a>, this site described for them.</p>
+
+  <p class="muted">Policies trained on these clips keep the CC BY-NC 4.0 licence of the motion capture.</p>
+</main>
+<script>
+  // deploy_space.py writes the Space this page is published in.
+  const SPACE = 'a1rb4Ck/artanim-playground';
+  const COLAB = '';  // the notebook shared from Google Drive, or '' to upload it to Colab by hand
+  const sign = new URLSearchParams(location.search).get('__sign');  // private Space, see index.html
+  const $ = (id) => document.getElementById(id);
+  const script = `https://huggingface.co/spaces/${SPACE}/resolve/main/learning/train_artichar_hf_job.sh`;
+  const withSign = (href) => { const u = new URL(href, location.href); if (sign) u.searchParams.set('__sign', sign); return u.href; };
+
+  function update() {
+    const [skeleton, motion, steps, flavor] = ['skeleton', 'motion', 'steps', 'flavor'].map((id) => $(id).value);
+    const timeout = steps > 20e6 ? '4h' : '1h';
+    // Single quotes: $HF_TOKEN is the job's secret, not a variable of your shell.
+    $('command').textContent = `hf jobs run --flavor ${flavor} --timeout ${timeout} --secrets HF_TOKEN \\
+  ghcr.io/astral-sh/uv:bookworm \\
+  bash -c 'curl -fsSL -H "Authorization: Bearer $HF_TOKEN" ${script} | bash -s -- ${skeleton} ${motion} ${steps}'`;
+    $('prompt').textContent = `Train an Artanim Playground character policy for me: DeepMimic, skeleton ${skeleton}, motion ${motion}, ${steps / 1e6}M steps.
+Read ${new URL('llms.txt', location.href).origin}/llms.txt first: it describes the policy format, the training script and the viewer.
+
+1. Ask me where to train:
+   a. On my own NVIDIA GPU: check nvidia-smi (CUDA 12, about 12 GB of VRAM), then follow the steps of the training script it links (clone, uv sync --extra cuda --extra artichar --extra export, train, evaluate, package), here on this machine.
+   b. On Hugging Face Jobs, billed to my Hugging Face account: check that hf is installed and logged in with a write token (hf auth whoami), tell me the flavor (default ${flavor}), the timeout and the cost at most, and wait for my yes before you run:
+${$('command').textContent}
+2. Follow the training (hf jobs logs <id>, or the local log) and tell me when it ends. Cancel it if it fails, before anything else.
+3. Report the CPU replay result (survival_rate, imitation_pos_mean), then give me the folder (local) or the Hugging Face repo and the viewer link: ${new URL('index.html', location.href).href.split('?')[0]}?model=<user>/<repo>.
+Do not change the training settings unless I ask.`;
+    const repo = `${$('user').value.trim() || '<user>'}/artanim-dm-${skeleton.toLowerCase()}-${motion.toLowerCase()}`;
+    $('repo').textContent = repo;
+    $('play').href = withSign(`index.html?model=${encodeURIComponent(repo).replace('%2F', '/')}`);
+  }
+
+  for (const pre of document.querySelectorAll('pre')) {
+    const copy = Object.assign(document.createElement('button'), { textContent: 'Copy' });
+    copy.onclick = async () => { await navigator.clipboard.writeText(pre.firstChild.textContent); copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1200); };
+    pre.append(copy);
+  }
+  $('script').href = script;
+  for (const a of document.querySelectorAll('[data-signed]')) a.href = withSign(a.getAttribute('href'));
+  // Without a shared copy, the button downloads the notebook to upload in Colab.
+  if (COLAB) $('colab').href = COLAB;
+  else {
+    Object.assign($('colab'), { href: $('notebook').href, textContent: 'Download the notebook', target: '', download: '' });
+    $('upload').innerHTML = 'Then open <a href="https://colab.research.google.com" target="_blank" rel="noopener">Colab</a> and upload it with <b>File → Upload notebook</b>.';
+  }
+  for (const id of ['skeleton', 'motion', 'steps', 'flavor', 'user']) $(id).oninput = $(id).onchange = update;
+  update();
+</script>
+</body>
+</html>

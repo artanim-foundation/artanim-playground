@@ -1,0 +1,56 @@
+# DeepMimic reward configuration
+# Ported from mujoco_playground/_src/locomotion/artichar/imitation.py
+
+formulation: deepmimic
+
+# Reward scales
+scales:
+  # Base related rewards
+  lin_vel_z: 0.0          # G1: 0.0, SpotGait: -0.5
+  ang_vel_xy: -0.01       # Apollo, G1: -0.15, H1Gait & SpotGait: -0.5
+  orientation: -0.5       # Apollo, H1: -1.0, G1: -2.0
+
+  # Energy related rewards
+  torques: 0.0            # Berkley: -2.5e-5, H1: 0.0, G1: 0.0
+  action_rate: -0.002     # G1: 0.0, H1Gait: -0.01
+  smoothness_jerk: 0.0    # VMP: -0.01. Jerk = ||a - 2*a' + a''||². Helps joystick +5% comvel.
+  energy: 0.0
+  dof_acc: -5e-6          # G1: 0.0
+
+  # Feet related rewards
+  feet_clearance: 0.0     # G1: 0.0, H1: -0.5, Spot Go1: -2.0
+  feet_air_time: 0.0      # Berkley, G1, T1: 2.0, Spot Go1: 0.1
+  feet_slip: -0.25        # G1: -0.25, H1: -0.1
+  feet_height: 0.0
+
+  # Other rewards
+  alive: 0.1              # G1: 0.0
+  termination: -100.0
+  collision: -0.1         # Apollo T1: -1.0, G1: -0.1
+  contact_force: -0.0005  # G1: -0.01
+
+  # Pose related rewards
+  joint_deviation_knee: 0.0   # G1: -0.1
+  joint_deviation_hip: 0.0    # G1: -0.25
+  dof_pos_limits: 0.0         # G1: -1.0
+  pose: 0.0                   # G1: -0.1, H1Gait: -0.5
+
+  # DeepMimic imitation rewards
+  imitation_pos: 5.0          # Modular-agents: 0.65, DeepMimic: 0.5
+  imitation_vel: 1.0          # Modular-agents: 0.1, DeepMimic: 0.1
+  imitation_com: 1.0          # Modular-agents: 0.1, DeepMimic: 0.15
+  imitation_com_vel: 1.0      # Modular-agents: 0.1, DeepMimic: 0.1
+  imitation_endeffector: 1.5  # Modular-agents: 0.15, DeepMimic: 1.5
+
+# Other reward parameters
+max_foot_height: 0.15
+max_contact_force: 500.0
+
+# BeyondMimic anchor-relative tracking (disabled by default)
+anchor_relative:
+  enable: false
+  anchor_weight: 0.5
+  body_weight: 1.0
+  com_track_z_only: true
+  com_vel_local_frame: true
+  ee_full_anchor_relative: true

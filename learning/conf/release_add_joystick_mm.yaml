@@ -1,0 +1,121 @@
+# Release config: ADD + Joystick on MM skeleton
+# ================================================
+# ADD discriminator for style + joystick velocity command tracking.
+# Uses AMPJoystick env (extends AMPImitation with native ADD support).
+# Higher task_weight than pure ADD (tracking needs gradient signal).
+#
+# Usage:
+#   cd learning && uv run train_artichar_amp.py --config-name=release_add_joystick_mm
+#   cd learning && uv run train_artichar_amp.py --config-name=release_add_joystick_mm \
+#     motion=walkcycle_angry_mm_mink
+
+defaults:
+  - env: artichar
+  - reward: deepmimic  # tracking scales come from the env defaults (amp_joystick.py)
+  - noise: default
+  - motion: walkcycle_neutral_mm_mink
+  - override hydra/hydra_logging: default
+  - override hydra/job_logging: default
+  - _self_
+
+env:
+  name: ArticharADDJoystickFlatTerrain
+  convert_ball_joints_to_hinge: false
+
+ppo:
+  num_timesteps: 100_000_000
+  episode_length: 1000
+  num_envs: 2048
+  unroll_length: 10
+  batch_size: 512
+  num_minibatches: 16
+  num_updates_per_batch: 8
+  learning_rate: 1e-4
+  entropy_cost: 5e-3
+  discounting: 0.97
+  reward_scaling: 0.1
+  normalize_observations: true
+
+amp:
+  discriminator_hidden_dims: [1024, 1024, 512]
+  discriminator_lr: 1e-4
+  discriminator_activation: silu
+  style_reward_scale: 2.0
+
+  # Higher task weight than pure ADD (0.05) — tracking rewards need gradient.
+  # Sweep will test 0.15/0.3/0.5 to find the right balance.
+  task_reward_weight: 0.3
+  style_reward_weight: 0.7
+
+  gradient_penalty: 5.0
+  logit_regularization: 0.05
+
+  disc_replay_buffer_size: 50000
+  disc_replay_samples: 1024
+  disc_logit_reg: 0.05
+  disc_weight_decay: 0.0001
+  use_mimickit_reward: true
+  use_mimickit_loss: true
+  ref_noise_std: 0.0
+  disc_history_frames: 2
+  disc_history_steps: null
+
+  disc_dropout_rate: 0.3
+  policy_dropout_rate: 0.0
+
+  # ADD mode
+  use_add: true
+  add_expert_noise_std: 0.0
+  label_smoothing: 0.0
+
+network:
+  policy_hidden_layer_sizes: [512, 256, 256]
+  value_hidden_layer_sizes: [512, 256, 256]
+
+amp_obs:
+  include_joint_pos: true
+  include_joint_vel: true
+  include_root_vel: true
+  include_root_angvel: true
+  include_ee_pos: true
+  include_ee_vel: false
+  ee_body_names: ['MM.LeftFoot', 'MM.RightFoot', 'MM.LeftHand', 'MM.RightHand']
+  root_body_id: 1
+
+robustness:
+  action_noise_std: 0.0
+  substep_jitter: 0
+  domain_randomization: false
+
+push:
+  enable: true
+  interval_range: [1.0, 10.0]
+  magnitude_range: [-0.2, 0.2]
+
+training:
+  seed: 42
+  num_evals: 10
+  num_videos: 0
+  save_checkpoint: true
+
+early_stopping:
+  enable: false
+  patience: 15
+  min_improvement: 0.01
+  max_loss: 1e6
+  check_nan: true
+  check_plateau: true
+  check_divergence: true
+
+logging:
+  use_wandb: false
+  use_tensorboard: false
+
+debug: false
+
+hydra:
+  run:
+    dir: ./logs/${now:%Y%m%d-%H%M%S}-release-ADD-Joystick-MM
+  sweep:
+    dir: ./logs/sweeps/${now:%Y%m%d-%H%M%S}-release-ADD-Joystick-MM
+    subdir: ${hydra.job.num}

@@ -1,0 +1,579 @@
+{
+ "rig": "MM",
+ "clips": {
+  "20251105_StairsCycleUp_MM_mink.csv": "20251105_StairsCycleUp_MM_mink.xml",
+  "20251105_StairsCycleDown_MM_mink.csv": "20251105_StairsCycleDown_MM_mink.xml"
+ },
+ "needs": {
+  "20251105_StairsCycleUp_MM_mink.csv": {
+   "Spine_x": 36.01,
+   "Spine_y": 9.71,
+   "Spine_z": 41.89,
+   "Spine1_x": 35.25,
+   "Spine1_y": 12.44,
+   "Spine1_z": 24.31,
+   "Spine2_x": 21.45,
+   "Spine2_y": 10.86,
+   "Spine2_z": 16.08,
+   "Neck_x": 8.25,
+   "Neck_y": 2.62,
+   "Neck_z": 4.72,
+   "Head_x": 1.37,
+   "Head_y": 1.02,
+   "Head_z": 1.31,
+   "Shoulder_x": 13.57,
+   "Shoulder_z": 24.04,
+   "Arm_x": 9.24,
+   "Arm_y": 14.06,
+   "Arm_z": 17.3,
+   "ForeArm_x": 14.34,
+   "ForeArm_z": 2.65,
+   "Hand_x": 8.44,
+   "Hand_y": 6.48,
+   "Hand_z": 13.49,
+   "UpLeg_x": 96.58,
+   "UpLeg_y": 57.76,
+   "UpLeg_z": 83.71,
+   "Leg_x": 141.24,
+   "Foot_x": 98.04,
+   "Foot_z": 23.84,
+   "ToeBase_x": 53.04
+  },
+  "20251105_StairsCycleDown_MM_mink.csv": {
+   "Spine_x": 56.49,
+   "Spine_y": 55.89,
+   "Spine_z": 32.29,
+   "Spine1_x": 23.0,
+   "Spine1_y": 25.79,
+   "Spine1_z": 17.1,
+   "Spine2_x": 17.62,
+   "Spine2_y": 23.54,
+   "Spine2_z": 17.98,
+   "Neck_x": 8.07,
+   "Neck_y": 2.1,
+   "Neck_z": 5.32,
+   "Head_x": 1.32,
+   "Head_y": 0.65,
+   "Head_z": 1.75,
+   "Shoulder_x": 20.71,
+   "Shoulder_z": 29.56,
+   "Arm_x": 21.1,
+   "Arm_y": 20.63,
+   "Arm_z": 18.14,
+   "ForeArm_x": 15.35,
+   "ForeArm_z": 4.21,
+   "Hand_x": 16.07,
+   "Hand_y": 20.41,
+   "Hand_z": 23.66,
+   "UpLeg_x": 117.24,
+   "UpLeg_y": 85.34,
+   "UpLeg_z": 174.85,
+   "Leg_x": 124.75,
+   "Foot_x": 107.2,
+   "Foot_z": 30.87,
+   "ToeBase_x": 36.3
+  }
+ },
+ "body": {
+  "mass": 63.34,
+  "leg": 0.899,
+  "mgl": 558.8,
+  "scale": 1.0
+ },
+ "base": {
+  "MM.Spine_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine_y": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine1_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine1_y": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine1_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine2_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine2_y": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine2_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Neck_x": [
+   36.0,
+   0.8,
+   72.0
+  ],
+  "MM.Neck_y": [
+   36.0,
+   0.8,
+   72.0
+  ],
+  "MM.Neck_z": [
+   36.0,
+   0.8,
+   72.0
+  ],
+  "MM.Head_x": [
+   24.0,
+   0.8,
+   48.0
+  ],
+  "MM.Head_y": [
+   24.0,
+   0.8,
+   48.0
+  ],
+  "MM.Head_z": [
+   24.0,
+   0.8,
+   48.0
+  ],
+  "MM.RightShoulder_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.RightShoulder_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.RightArm_x": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.RightArm_y": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.RightArm_z": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.RightForeArm_x": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.RightForeArm_z": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.RightHand_x": [
+   12.0,
+   0.8,
+   72.0
+  ],
+  "MM.RightHand_y": [
+   12.0,
+   0.8,
+   72.0
+  ],
+  "MM.RightHand_z": [
+   12.0,
+   0.8,
+   72.0
+  ],
+  "MM.LeftShoulder_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.LeftShoulder_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.LeftArm_x": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.LeftArm_y": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.LeftArm_z": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.LeftForeArm_x": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.LeftForeArm_z": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.LeftHand_x": [
+   12.0,
+   0.8,
+   72.0
+  ],
+  "MM.LeftHand_y": [
+   12.0,
+   0.8,
+   72.0
+  ],
+  "MM.LeftHand_z": [
+   12.0,
+   0.8,
+   72.0
+  ],
+  "MM.RightUpLeg_x": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.RightUpLeg_y": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.RightUpLeg_z": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.RightLeg_x": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.RightFoot_x": [
+   90.0,
+   2.0,
+   180.0
+  ],
+  "MM.RightFoot_z": [
+   90.0,
+   2.0,
+   180.0
+  ],
+  "MM.RightToeBase_x": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.LeftUpLeg_x": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.LeftUpLeg_y": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.LeftUpLeg_z": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.LeftLeg_x": [
+   180.0,
+   2.0,
+   360.0
+  ],
+  "MM.LeftFoot_x": [
+   90.0,
+   2.0,
+   180.0
+  ],
+  "MM.LeftFoot_z": [
+   90.0,
+   2.0,
+   180.0
+  ],
+  "MM.LeftToeBase_x": [
+   72.0,
+   0.8,
+   144.0
+  ]
+ },
+ "lag": 0.6,
+ "force_headroom": 2.5,
+ "gains": {
+  "MM.Spine_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine_y": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine1_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine1_y": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine1_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine2_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine2_y": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Spine2_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.Neck_x": [
+   36.0,
+   0.8,
+   72.0
+  ],
+  "MM.Neck_y": [
+   36.0,
+   0.8,
+   72.0
+  ],
+  "MM.Neck_z": [
+   36.0,
+   0.8,
+   72.0
+  ],
+  "MM.Head_x": [
+   24.0,
+   0.8,
+   48.0
+  ],
+  "MM.Head_y": [
+   24.0,
+   0.8,
+   48.0
+  ],
+  "MM.Head_z": [
+   24.0,
+   0.8,
+   48.0
+  ],
+  "MM.RightShoulder_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.RightShoulder_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.RightArm_x": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.RightArm_y": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.RightArm_z": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.RightForeArm_x": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.RightForeArm_z": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.RightHand_x": [
+   26.783,
+   1.1952,
+   160.7
+  ],
+  "MM.RightHand_y": [
+   34.017,
+   1.3469,
+   204.1
+  ],
+  "MM.RightHand_z": [
+   39.433,
+   1.4502,
+   236.6
+  ],
+  "MM.LeftShoulder_x": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.LeftShoulder_z": [
+   240.0,
+   4.0,
+   360.0
+  ],
+  "MM.LeftArm_x": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.LeftArm_y": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.LeftArm_z": [
+   48.0,
+   1.6,
+   96.0
+  ],
+  "MM.LeftForeArm_x": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.LeftForeArm_z": [
+   72.0,
+   0.8,
+   144.0
+  ],
+  "MM.LeftHand_x": [
+   26.783,
+   1.1952,
+   160.7
+  ],
+  "MM.LeftHand_y": [
+   34.017,
+   1.3469,
+   204.1
+  ],
+  "MM.LeftHand_z": [
+   39.433,
+   1.4502,
+   236.6
+  ],
+  "MM.RightUpLeg_x": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.RightUpLeg_y": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.RightUpLeg_z": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.RightLeg_x": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.RightFoot_x": [
+   178.667,
+   2.8179,
+   357.33
+  ],
+  "MM.RightFoot_z": [
+   178.667,
+   2.8179,
+   357.33
+  ],
+  "MM.RightToeBase_x": [
+   142.933,
+   1.1272,
+   285.87
+  ],
+  "MM.LeftUpLeg_x": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.LeftUpLeg_y": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.LeftUpLeg_z": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.LeftLeg_x": [
+   357.333,
+   2.8179,
+   714.67
+  ],
+  "MM.LeftFoot_x": [
+   178.667,
+   2.8179,
+   357.33
+  ],
+  "MM.LeftFoot_z": [
+   178.667,
+   2.8179,
+   357.33
+  ],
+  "MM.LeftToeBase_x": [
+   142.933,
+   1.1272,
+   285.87
+  ]
+ }
+}

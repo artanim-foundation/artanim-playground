@@ -1,0 +1,8 @@
+# WalkCycle Fashion LL (FBX Mink) — loop-smoothed variant
+# Smoothed with 10-frame cosine blend to fix loop seam (vel_ratio 2.40× → 0.92×)
+
+mjcf_file: data/LL/20251002_WalkCycleFashion_LL_mink.xml
+ref_data: data/LL/20251002_WalkCycleFashion_LL_mink_smooth.csv
+
+naconmax: 65536
+njmax: 480

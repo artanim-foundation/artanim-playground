@@ -1,0 +1,319 @@
+\begin{thebibliography}{10}
+
+\bibitem{Alegre:2025:AMOR}
+L.~N. Alegre, A.~Serifi, R.~Grandia, D.~Mueller, E.~Knoop, and M.~Baecher.
+\newblock {AMOR}: Adaptive character control through multi-objective
+  reinforcement learning.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH)}, 2025.
+\newblock arXiv:2505.23708. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3721238\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3730656}}
+
+
+\bibitem{basset2022}
+J.~Basset, B.~Ouannas, L.~Hoyet, F.~Multon, and S.~Wuhrer.
+\newblock Impact of self-contacts on perceived pose equivalences.
+\newblock In {\em Proceedings of the 15th ACM SIGGRAPH Conference on Motion,
+  Interaction and Games}, MIG '22. Association for Computing Machinery, New
+  York, NY, USA, 2022. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3561975\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3562946}}
+
+
+\bibitem{bergamin_drecon_2019}
+K.~Bergamin, S.~Clavet, D.~Holden, and J.~R. Forbes.
+\newblock {DReCon}: data-driven responsive control of physics-based characters.
+\newblock {\em ACM Transactions On Graphics (TOG)}, 38(6):1--11, 2019.
+\newblock Publisher: ACM New York, NY, USA.
+
+\bibitem{Boursin:2024:ReGAIL}
+P.~Boursin, Y.~Kedadry, V.~Zordan, P.~Kry, and M.-P. Cani.
+\newblock {ReGAIL}: Toward agile character control from a single reference
+  motion.
+\newblock In {\em Proc. ACM SIGGRAPH Conf. Motion, Interaction and Games
+  (MIG)}, 2024. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3677388\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3696330}}
+
+
+\bibitem{buttner_motion_2015}
+M.~Büttner and S.~Clavet.
+\newblock Motion matching -- the road to nextgen animation.
+\newblock {\em Proc. of Nucl.ai}, 2015.
+
+\bibitem{Freeman:2021:Brax}
+C.~D. Freeman, E.~Frey, A.~Raichuk, S.~Girber, I.~Mordatch, and O.~Bachem.
+\newblock Brax -- a differentiable physics engine for large scale rigid body
+  simulation.
+\newblock In {\em NeurIPS Datasets and Benchmarks}, 2021.
+
+\bibitem{gopalakrishnan2019neural}
+A.~Gopalakrishnan, A.~Mali, D.~Kifer, L.~Giles, and A.~G. Ororbia.
+\newblock A neural temporal model for human motion prediction.
+\newblock In {\em Proceedings of the IEEE/CVF Conference on Computer Vision and
+  Pattern Recognition}, pp. 12116--12125, 2019.
+
+\bibitem{Grandia:2024:BDX}
+R.~Grandia, E.~Knoop, M.~A. Hopkins, G.~Wiedebach, J.~Bishop, S.~Pickles,
+  D.~Muller, and M.~Baecher.
+\newblock Design and control of a bipedal robotic character.
+\newblock In {\em Robotics: Science and Systems (RSS)}, 2024.
+\newblock arXiv:2501.05204.
+
+\bibitem{harada2004}
+T.~Harada, S.~Taoka, T.~Mori, and T.~Sato.
+\newblock Quantitative evaluation method for pose and motion similarity based
+  on human perception.
+\newblock In {\em 4th IEEE/RAS International Conference on Humanoid Robots,
+  2004.}, vol.~1, pp. 494--512 Vol. 1, 2004. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1109\discretionary{/}{%
+}{/}ICHR\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}2004\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1442140}}
+
+
+\bibitem{harvey2020inbetweening}
+F.~G. Harvey, M.~Yurick, D.~Nowrouzezahrai, and C.~Pal.
+\newblock Robust motion in-betweening.
+\newblock {\em ACM Trans. Graph.}, 39(4), Aug. 2020. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3386569\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3392480}}
+
+
+\bibitem{He:2025:ASAP}
+T.~He, J.~Gao, W.~Xiao, et~al.
+\newblock {ASAP}: Aligning simulation and real-world physics for learning agile
+  humanoid whole-body skills.
+\newblock In {\em Robotics: Science and Systems (RSS)}, 2025.
+\newblock arXiv:2502.01143.
+
+\bibitem{Hodossy:2024:ModularAgents}
+B.~K. Hodossy and D.~Farina.
+\newblock Shared autonomy locomotion synthesis with a virtual powered
+  prosthetic ankle.
+\newblock {\em IEEE Transactions on Neural Systems and Rehabilitation
+  Engineering}, 31:4738--4748, 2023. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1109\discretionary{/}{%
+}{/}TNSRE\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}2023\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3336713}}
+
+
+\bibitem{holden_learned_2020}
+D.~Holden, O.~Kanoun, M.~Perepichka, and T.~Popa.
+\newblock Learned motion matching.
+\newblock {\em ACM Transactions on Graphics (TOG)}, 39(4):53--1, 2020.
+\newblock Publisher: ACM New York, NY, USA.
+
+\bibitem{Juravsky:2024:SuperPADL}
+J.~Juravsky, Y.~Guo, S.~Fidler, and X.~B. Peng.
+\newblock {SuperPADL}: Scaling language-directed physics-based control with
+  progressive supervised distillation.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH)}, vol.~43, 2024. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3658171}}
+
+
+\bibitem{Li:2025:FeatureVsGAN}
+C.~Li, M.~Hutter, and A.~Krause.
+\newblock Feature-based vs. {GAN}-based learning from demonstrations: When and
+  why.
+\newblock {\em arXiv preprint arXiv:2507.05906}, 2025.
+
+\bibitem{Liao:2025:BeyondMimic}
+Q.~Liao, T.~E. Truong, X.~Huang, Y.~Gao, G.~Tevet, K.~Sreenath, and C.~K. Liu.
+\newblock {BeyondMimic}: From motion tracking to versatile humanoid control via
+  guided diffusion.
+\newblock 2025.
+
+\bibitem{Llobera:2023:PBCA}
+J.~Llobera and C.~Charbonnier.
+\newblock Physics-based character animation and human motor control.
+\newblock {\em Physics of Life Reviews}, 46:190--219, 2023.
+
+\bibitem{Luo:2024:PULSE}
+Z.~Luo, J.~Cao, J.~Merel, A.~Winkler, J.~Huang, K.~Kitani, and W.~Xu.
+\newblock {PULSE}: Universal humanoid motion representations for physics-based
+  control.
+\newblock In {\em Int. Conf. Learning Representations (ICLR)}, 2024.
+\newblock arXiv:2310.04582.
+
+\bibitem{Luo:2023:PHC}
+Z.~Luo, J.~Cao, A.~Winkler, K.~Kitani, and W.~Xu.
+\newblock Perpetual humanoid control for real-time simulated avatars.
+\newblock In {\em Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}, 2023.
+
+\bibitem{Luo:2025:SONIC}
+Z.~Luo, Y.~Yuan, T.~Wang, et~al.
+\newblock {SONIC}: Supersizing motion tracking for natural humanoid whole-body
+  control.
+\newblock {\em arXiv preprint arXiv:2511.07820}, 2025.
+
+\bibitem{Peng:2025:MimicKit}
+X.~B. Peng.
+\newblock {MimicKit}: A reinforcement learning framework for motion imitation
+  and control.
+\newblock {\em arXiv preprint arXiv:2510.13794}, 2025.
+
+\bibitem{peng_deepmimic:_2018}
+X.~B. Peng, P.~Abbeel, S.~Levine, and M.~van~de Panne.
+\newblock {DeepMimic}: {Example}-guided {Deep} {Reinforcement} {Learning} of
+  {Physics}-based {Character} {Skills}.
+\newblock {\em ACM Transactions on Graphics (TOG)}, 37(4):143:1--143:14, July
+  2018. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3197517\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3201311}}
+
+
+\bibitem{Peng:2018:DeepMimic}
+X.~B. Peng, P.~Abbeel, S.~Levine, and M.~van~de Panne.
+\newblock {DeepMimic}: Example-guided deep reinforcement learning of
+  physics-based character skills.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH)}, vol.~37, 2018. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3197517\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3201311}}
+
+
+\bibitem{Peng:2022:ASE}
+X.~B. Peng, Y.~Guo, L.~Halper, S.~Levine, and S.~Fidler.
+\newblock {ASE}: Large-scale reusable adversarial skill embeddings for
+  physically simulated characters.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH)}, vol.~41, 2022. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3528223\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3530110}}
+
+
+\bibitem{Peng:2021:AMP}
+X.~B. Peng, Z.~Ma, P.~Abbeel, S.~Levine, and A.~Kanazawa.
+\newblock {AMP}: Adversarial motion priors for stylized physics-based character
+  control.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH)}, vol.~40, 2021. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3450626\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3459670}}
+
+
+\bibitem{peng_amp_2021}
+X.~B. Peng, Z.~Ma, P.~Abbeel, S.~Levine, and A.~Kanazawa.
+\newblock {AMP}: {Adversarial} {Motion} {Priors} for {Stylized}
+  {Physics}-{Based} {Character} {Control}.
+\newblock {\em ACM Trans. Graph.}, 40(4), July 2021.
+\newblock Place: New York, NY, USA Publisher: ACM. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3450626\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3459670}}
+
+
+\bibitem{Schulman:2017:PPO}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock {\em arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem{Serifi:2025:Thesis}
+A.~Serifi.
+\newblock {\em Lifelike Motions for Robotic Characters}.
+\newblock PhD thesis, ETH Zurich, 2025.
+
+\bibitem{Serifi:2024:VMP}
+A.~Serifi, R.~Grandia, E.~Knoop, M.~Gross, and M.~Baecher.
+\newblock {VMP}: Versatile motion priors for robustly tracking motion on
+  physical characters.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH Asia)}, vol.~43, 2024.
+
+\bibitem{tang2008emulating}
+J.~K.~T. Tang, H.~Leung, T.~Komura, and H.~P.~H. Shum.
+\newblock Emulating human perception of motion similarity.
+\newblock {\em Computer Animation and Virtual Worlds}, 19(3-4):211--221, 2008.
+  doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1002\discretionary{/}{%
+}{/}cav\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}260}}
+
+
+\bibitem{tessler2024maskedmimic}
+C.~Tessler, Y.~Guo, O.~Nabati, G.~Chechik, and X.~B. Peng.
+\newblock Maskedmimic: Unified physics-based character control through masked
+  motion inpainting.
+\newblock {\em ACM Transactions on Graphics (TOG)}, 2024.
+
+\bibitem{Tessler:2023:CALM}
+C.~Tessler, Y.~Kasten, Y.~Guo, S.~Mannor, G.~Chechik, and X.~B. Peng.
+\newblock {CALM}: Conditional adversarial latent models for directable virtual
+  characters.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH)}, vol.~42, 2023. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3592447}}
+
+
+\bibitem{Tevet:2025:CLoSD}
+G.~Tevet, S.~Raab, S.~Cohan, D.~Reda, Z.~Luo, X.~B. Peng, A.~H. Bermano, and
+  M.~van~de Panne.
+\newblock {CLoSD}: Closing the loop between simulation and diffusion for
+  multi-task character control.
+\newblock In {\em Int. Conf. Learning Representations (ICLR)}, 2025.
+\newblock arXiv:2410.03441.
+
+\bibitem{wang2026motionbricksscalablerealtimemotions}
+T.~Wang, O.~Dionne, M.~D. Ruyter, D.~Minor, D.~Rempe, K.~Zhao, M.~Petrovich,
+  Y.~Yuan, C.~Li, Z.~Luo, B.~Robison, X.~Blackwell, B.~Antoniazzi, X.~B. Peng,
+  Y.~Zhu, and S.~Yuen.
+\newblock Motionbricks: Scalable real-time motions with modular latent
+  generative model and smart primitives, 2026.
+
+\bibitem{Xu:2025:InterMimic}
+S.~Xu, H.~Y. Ling, Y.-X. Wang, and L.-Y. Gui.
+\newblock {InterMimic}: Towards universal whole-body control for physics-based
+  human-object interactions.
+\newblock In {\em Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition
+  (CVPR)}, 2025.
+\newblock arXiv:2502.20390.
+
+\bibitem{Zakka:2025:MuJoCoPlayground}
+K.~Zakka, B.~Tabanpour, Q.~Liao, et~al.
+\newblock {MuJoCo Playground}: An open-source framework for gpu-accelerated
+  robot learning.
+\newblock In {\em Robotics: Science and Systems (RSS)}, 2025.
+\newblock arXiv:2502.08844.
+
+\bibitem{Zhang:2025:ADD}
+Z.~Zhang, S.~Bashkirov, D.~Yang, Y.~Shi, M.~Taylor, and X.~B. Peng.
+\newblock {ADD}: Physics-based motion imitation with adversarial differential
+  discriminators.
+\newblock In {\em ACM Trans. Graph. (Proc. SIGGRAPH Asia)}, 2025.
+\newblock arXiv:2505.04961.
+
+\bibitem{zhang_add_2025}
+Z.~Zhang, S.~Bashkirov, D.~Yang, Y.~Shi, M.~Taylor, and X.~B. Peng.
+\newblock Physics-based motion imitation with adversarial differential
+  discriminators.
+\newblock In {\em Proceedings of the SIGGRAPH Asia 2025 Conference Papers}, SA
+  Conference Papers '25. Association for Computing Machinery, New York, NY,
+  USA, 2025. doi: {{%
+10\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}1145\discretionary{/}{%
+}{/}3757377\hspace{.1pt}\discretionary{.}{%
+}{.}\hspace{.4pt}3763819}}
+
+
+\end{thebibliography}

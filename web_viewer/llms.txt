@@ -1,0 +1,41 @@
+# Artanim Playground
+
+> Physics-based humanoid characters trained with DeepMimic and ADD in MuJoCo Playground (JAX), simulated live in the browser: MuJoCo WebAssembly runs the physics (125 Hz) and onnxruntime-web runs the ONNX policy (31 Hz). By the Artanim Foundation. Code Apache-2.0; characters, motion capture and policies CC BY-NC 4.0.
+
+This file is for AI agents. All URLs below are on this site ({SITE}).
+
+## Use the viewer
+
+- [Viewer]({SITE}/web_viewer/index.html): pick a character (MM, LL), a training method (DeepMimic, ADD) and a motion (Neutral, Angry, Happy, Relaxed, Wounded, Drag, Sad, Fashion). Click the character to push it; obstacles and throws in the panel; mixed reality (WebXR immersive-ar) on a headset.
+- URL parameters: `?policy=<id>` (ids in policies.json, e.g. `dm_mm_happy`, `add_ll_sad`), `?model=<user>/<repo>` plays a policy from a public Hugging Face model repo, `?view=bodies` shows the physics bodies.
+- [policies.json]({SITE}/web_viewer/policies.json): the 32 bundled policies and the paths of their files.
+
+## Policy format
+
+A policy is a folder of four files, which the viewer opens with "Open a checkpoint", by drag and drop, or from a Hugging Face model repo:
+
+```
+<name>/
+  <clip>.xml                      MJCF the policy was trained on
+  <clip>.csv                      reference motion
+  checkpoints/<run>.onnx          policy: observation -> action
+  checkpoints/<env>_metadata.json ctrl_dt, sim_dt, action_scale, end effectors, file names
+```
+
+Observation: qpos[2:] + qvel[6:] + cvel of the end-effector bodies + 9 phase features + previous action. Control: ctrl = A-pose keyframe qpos[7:] + action * action_scale. Reference implementation: web_viewer/policy.js (port of validation/eval_policy.py).
+
+## Train a policy
+
+- [Train your own]({SITE}/web_viewer/train.html): the human guide, with a prompt for coding agents.
+- Cloud, on the user's own Hugging Face account (billed to them, per minute; confirm the cost with the user first):
+  `hf jobs run --flavor l4x1 --timeout 4h --secrets HF_TOKEN ghcr.io/astral-sh/uv:bookworm bash -c 'curl -fsSL -H "Authorization: Bearer $HF_TOKEN" {SCRIPT} | bash -s -- MM Happy 100000000'`
+  Arguments: skeleton (MM, LL), motion, steps (20M for a first try, 100M as published). The job trains, evaluates with a CPU replay, and pushes `<user>/artanim-dm-<skeleton>-<motion>`; play it with `?model=`.
+- Local NVIDIA GPU (Linux, CUDA 12, about 12 GB of VRAM): the [training script]({SCRIPT}) lists every step: clone the repository, `uv sync --extra cuda --extra artichar --extra export`, `learning/train_artichar_ppo.py --env_name=ArticharDeepMimicImitationFlatTerrain --mjcf_file=<clip>.xml --ref_data=<clip>.csv --num_timesteps=100000000 --num_envs=512`, `validation/eval_policy.py <run>`, `web_viewer/package_run.py <run> <out> [--upload]`. About 40 minutes for 100M steps on a desktop RTX GPU.
+- [Colab notebook]({SITE}/notebooks/train_artichar_colab.ipynb): the same training on Google Colab.
+- Clips: the converted MJCF and CSV of each motion are at `checkpoints/dm_<skeleton>_<motion>/` on this site and in the repository.
+
+## Files
+
+- [train_artichar_hf_job.sh]({SCRIPT}): training job script.
+- [Source of the viewer]({SITE}/web_viewer/): index.html, app.js, policy.js, props.js, skin.js, xr.js, sfx.js. No build step.
+- [ARTICHAR](https://artanim.ch/artichar): Artanim's interactive physics-based character, made with the same method.

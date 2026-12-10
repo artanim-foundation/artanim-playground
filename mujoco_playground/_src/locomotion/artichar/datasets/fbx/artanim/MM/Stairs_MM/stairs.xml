@@ -1,0 +1,9 @@
+<!-- Stair prop recovered by mjcf_tools/stairs_from_mocap.py. Boxes rest on the floor (z=0). -->
+<mujoco model="stairs">
+  <worldbody>
+    <geom name="floor" type="plane" size="6.0 6.0 0.1"/>
+    <geom name="stairs_step1" type="box" pos="-0.4512 1.0743 0.1197" size="0.4399 0.1264 0.1197" rgba="0.72 0.6 0.46 1"/>
+    <geom name="stairs_step2" type="box" pos="-0.4512 0.8372 0.2395" size="0.4399 0.1107 0.2395" rgba="0.72 0.6 0.46 1"/>
+    <geom name="stairs_landing" type="box" pos="-0.4512 0.3898 0.3574" size="0.4399 0.3367 0.3574" rgba="0.72 0.6 0.46 1"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,260 @@
+{
+ "policies": [
+  {
+   "id": "dm_mm_neutral",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Neutral",
+   "onnx": "checkpoints/dm_mm_neutral/checkpoints/20260420-233408-ArticharDeepMimicImitationFlatTerrain-20251001_WalkCycleNeutral_MM_mink_P6_fix_stiffness-20251001_WalkCycleNeutral_MM_mink.onnx",
+   "metadata": "checkpoints/dm_mm_neutral/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_mm_angry",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Angry",
+   "onnx": "checkpoints/dm_mm_angry/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260421-100624-P6-DM-Angry-100M-v2.onnx",
+   "metadata": "checkpoints/dm_mm_angry/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_mm_happy",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Happy",
+   "onnx": "checkpoints/dm_mm_happy/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260421-015826-P6-DM-Happy-100M.onnx",
+   "metadata": "checkpoints/dm_mm_happy/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_mm_relaxed",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Relaxed",
+   "onnx": "checkpoints/dm_mm_relaxed/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260421-023926-P6-DM-Relaxed-100M.onnx",
+   "metadata": "checkpoints/dm_mm_relaxed/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_mm_wounded",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Wounded",
+   "onnx": "checkpoints/dm_mm_wounded/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260421-035221-P6-DM-Wounded-100M.onnx",
+   "metadata": "checkpoints/dm_mm_wounded/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_mm_drag",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Drag",
+   "onnx": "checkpoints/dm_mm_drag/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260421-001511-P6-DM-Drag-100M.onnx",
+   "metadata": "checkpoints/dm_mm_drag/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_mm_sad",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Sad",
+   "onnx": "checkpoints/dm_mm_sad/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260421-031549-P6-DM-Sad-100M.onnx",
+   "metadata": "checkpoints/dm_mm_sad/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_mm_fashion",
+   "method": "DeepMimic",
+   "skeleton": "MM",
+   "motion": "Fashion",
+   "onnx": "checkpoints/dm_mm_fashion/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260421-010645-P6-DM-Fashion-100M.onnx",
+   "metadata": "checkpoints/dm_mm_fashion/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_neutral",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Neutral",
+   "onnx": "checkpoints/dm_ll_neutral/checkpoints/20260428-141026-ArticharDeepMimicImitationFlatTerrain-20251001_WalkCycleNeutral_LL_mink_P6_fix_stiffness-20251001_WalkCycleNeutral_LL_mink.onnx",
+   "metadata": "checkpoints/dm_ll_neutral/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_angry",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Angry",
+   "onnx": "checkpoints/dm_ll_angry/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260428-141059-P6-DM-LL-Angry-100M.onnx",
+   "metadata": "checkpoints/dm_ll_angry/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_happy",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Happy",
+   "onnx": "checkpoints/dm_ll_happy/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260428-155856-P6-DM-LL-Happy-100M.onnx",
+   "metadata": "checkpoints/dm_ll_happy/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_relaxed",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Relaxed",
+   "onnx": "checkpoints/dm_ll_relaxed/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260428-163343-P6-DM-LL-Relaxed-100M.onnx",
+   "metadata": "checkpoints/dm_ll_relaxed/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_wounded",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Wounded",
+   "onnx": "checkpoints/dm_ll_wounded/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260428-174612-P6-DM-LL-Wounded-100M.onnx",
+   "metadata": "checkpoints/dm_ll_wounded/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_drag",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Drag",
+   "onnx": "checkpoints/dm_ll_drag/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260428-144622-P6-DM-LL-Drag-100M.onnx",
+   "metadata": "checkpoints/dm_ll_drag/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_sad",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Sad",
+   "onnx": "checkpoints/dm_ll_sad/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260428-170855-P6-DM-LL-Sad-100M.onnx",
+   "metadata": "checkpoints/dm_ll_sad/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "dm_ll_fashion",
+   "method": "DeepMimic",
+   "skeleton": "LL",
+   "motion": "Fashion",
+   "onnx": "checkpoints/dm_ll_fashion/checkpoints/DeepMimic-ArticharDeepMimicImitationFlatTerrain-20260428-152303-P6-DM-LL-Fashion-100M.onnx",
+   "metadata": "checkpoints/dm_ll_fashion/checkpoints/ArticharDeepMimicImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_neutral",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Neutral",
+   "onnx": "checkpoints/add_mm_neutral/checkpoints/20260428-011608-ArticharAMPImitationFlatTerrain-20251001_WalkCycleNeutral_MM_mink_P6_fix_stiffness-20251001_WalkCycleNeutral_MM_mink.onnx",
+   "metadata": "checkpoints/add_mm_neutral/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_angry",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Angry",
+   "onnx": "checkpoints/add_mm_angry/checkpoints/AMP-20260428-011647-P6-ADD-MM-Angry.onnx",
+   "metadata": "checkpoints/add_mm_angry/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_happy",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Happy",
+   "onnx": "checkpoints/add_mm_happy/checkpoints/AMP-20260428-024511-P6-ADD-MM-Happy.onnx",
+   "metadata": "checkpoints/add_mm_happy/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_relaxed",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Relaxed",
+   "onnx": "checkpoints/add_mm_relaxed/checkpoints/AMP-20260428-031639-P6-ADD-MM-Relaxed.onnx",
+   "metadata": "checkpoints/add_mm_relaxed/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_wounded",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Wounded",
+   "onnx": "checkpoints/add_mm_wounded/checkpoints/AMP-20260428-042138-P6-ADD-MM-Wounded.onnx",
+   "metadata": "checkpoints/add_mm_wounded/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_drag",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Drag",
+   "onnx": "checkpoints/add_mm_drag/checkpoints/AMP-20260428-014057-P6-ADD-MM-Drag.onnx",
+   "metadata": "checkpoints/add_mm_drag/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_sad",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Sad",
+   "onnx": "checkpoints/add_mm_sad/checkpoints/AMP-20260428-034902-P6-ADD-MM-Sad.onnx",
+   "metadata": "checkpoints/add_mm_sad/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_mm_fashion",
+   "method": "ADD",
+   "skeleton": "MM",
+   "motion": "Fashion",
+   "onnx": "checkpoints/add_mm_fashion/checkpoints/AMP-20260428-021254-P6-ADD-MM-Fashion.onnx",
+   "metadata": "checkpoints/add_mm_fashion/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_neutral",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Neutral",
+   "onnx": "checkpoints/add_ll_neutral/checkpoints/20260428-011542-ArticharAMPImitationFlatTerrain-20251001_WalkCycleNeutral_LL_mink_P6_fix_stiffness-20251001_WalkCycleNeutral_LL_mink_smooth.onnx",
+   "metadata": "checkpoints/add_ll_neutral/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_angry",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Angry",
+   "onnx": "checkpoints/add_ll_angry/checkpoints/AMP-20260428-011621-P6-ADD-LL-Angry.onnx",
+   "metadata": "checkpoints/add_ll_angry/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_happy",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Happy",
+   "onnx": "checkpoints/add_ll_happy/checkpoints/AMP-20260428-023648-P6-ADD-LL-Happy.onnx",
+   "metadata": "checkpoints/add_ll_happy/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_relaxed",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Relaxed",
+   "onnx": "checkpoints/add_ll_relaxed/checkpoints/AMP-20260428-030141-P6-ADD-LL-Relaxed.onnx",
+   "metadata": "checkpoints/add_ll_relaxed/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_wounded",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Wounded",
+   "onnx": "checkpoints/add_ll_wounded/checkpoints/AMP-20260428-071247-P6-ADD-LL-Wounded.onnx",
+   "metadata": "checkpoints/add_ll_wounded/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_drag",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Drag",
+   "onnx": "checkpoints/add_ll_drag/checkpoints/AMP-20260428-013718-P6-ADD-LL-Drag.onnx",
+   "metadata": "checkpoints/add_ll_drag/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_sad",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Sad",
+   "onnx": "checkpoints/add_ll_sad/checkpoints/AMP-20260428-064010-P6-ADD-LL-Sad.onnx",
+   "metadata": "checkpoints/add_ll_sad/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  },
+  {
+   "id": "add_ll_fashion",
+   "method": "ADD",
+   "skeleton": "LL",
+   "motion": "Fashion",
+   "onnx": "checkpoints/add_ll_fashion/checkpoints/AMP-20260428-020531-P6-ADD-LL-Fashion.onnx",
+   "metadata": "checkpoints/add_ll_fashion/checkpoints/ArticharAMPImitationFlatTerrain_metadata.json"
+  }
+ ]
+}

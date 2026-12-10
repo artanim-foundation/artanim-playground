@@ -1,0 +1,165 @@
+# Hydra configuration for AMP training
+# =========================================
+#
+# Usage examples:
+#   # Default config
+#   python train_artichar_amp.py
+#
+#   # Override parameters
+#   python train_artichar_amp.py ppo.num_envs=2048 amp.style_reward_scale=3.0
+#
+#   # Use different motion
+#   python train_artichar_amp.py motion=walkcycle_neutral_mm_mink
+#
+#   # Debug mode
+#   python train_artichar_amp.py --config-name=debug
+#
+#   # Sweep (hyperparameter search)
+#   python train_artichar_amp.py --multirun amp.style_reward_scale=1.0,2.0,3.0
+
+defaults:
+  - env: artichar
+  - reward: deepmimic
+  - noise: default
+  - motion: walkcycle_neutral_mm_mink
+  - override hydra/hydra_logging: default
+  - override hydra/job_logging: default
+  - _self_
+
+# Use AMP environment (registers AMP obs in state.info)
+env:
+  name: ArticharAMPImitationFlatTerrain
+
+# PPO hyperparameters
+# lr: 3e-4 num_timesteps: 90_000_000 max
+# lr: 1e-4 num_timesteps: ?
+ppo:
+  num_timesteps: 100_000_000
+  episode_length: 1000
+  num_envs: 1024
+  unroll_length: 10
+  batch_size: 256
+  num_minibatches: 8
+  num_updates_per_batch: 8
+  learning_rate: 1e-4
+  entropy_cost: 5e-3
+  discounting: 0.97
+  reward_scaling: 0.1
+  normalize_observations: true
+
+# AMP-specific parameters
+amp:
+  # Discriminator architecture
+  discriminator_hidden_dims: [1024, 512]
+  discriminator_lr: 1e-4
+
+  # Reward weighting (task_weight=0 for pure AMP)
+  style_reward_scale: 2.0
+  task_reward_weight: 0.0
+  style_reward_weight: 1.0
+
+  # Regularization
+  gradient_penalty: 10.0
+  logit_regularization: 0.05
+  # (logit_regularization only used with amp-rsl-rl, when use_mimickit_loss=false)
+
+  # ==========================================================================
+  # MimicKit extensions (https://github.com/xbpeng/MimicKit)
+  # Set use_mimickit_reward=true and/or use_mimickit_loss=true to enable
+  # ==========================================================================
+
+  # Replay buffer for discriminator training stability
+  # MimicKit mixes 50% current + 50% replay samples for discriminator
+  disc_replay_buffer_size: 0  # 0 = disabled, >0 = enabled (MimicKit default: 10000)
+  disc_replay_samples: 512    # Samples to push per update
+
+  # MimicKit regularization (only used when use_mimickit_loss=true)
+  disc_logit_reg: 0.05        # Penalize logit layer weights only (MimicKit: disc_logit_reg)
+  disc_weight_decay: 0.0001   # L2 on all discriminator weights (MimicKit: disc_weight_decay)
+
+  # Formula selection
+  # amp-rsl-rl: r = scale * softplus(D), loss = BCE + R1 grad penalty
+  # MimicKit: r = scale * -log(1-sigmoid(D)), loss = BCE + grad penalty + logit reg + weight decay
+  use_mimickit_reward: true
+  use_mimickit_loss: true
+
+  # R2 gradient penalty on agent/fake samples (R3GAN / ADD paper, 0 = disabled)
+  r2_gradient_penalty: 0.0
+  # Label smoothing for expert targets (0 = disabled, 0.1 = typical)
+  label_smoothing: 0.0
+  # Discriminator Adam beta1 (R3GAN recommends 0.0, default 0.9)
+  disc_adam_b1: 0.9
+  # Discriminator activation function (relu, silu, elu, gelu)
+  discriminator_activation: relu
+  # ADD: Adversarial Differential Discriminator (displacement-based, zero-vector positive)
+  use_add: false
+
+# Style conditioning (CAMP-lite: conditional discriminator with one-hot style)
+# Requires multi-clip motion config (e.g., walkcycle_all_mm_mink with 7 clips)
+style:
+  num_styles: 0       # 0 = disabled (unconditional), >0 = number of style classes
+  style_names: []     # Optional: human-readable names for wandb logging
+
+# Network architecture
+network:
+  policy_hidden_layer_sizes: [512, 256, 256]
+  value_hidden_layer_sizes: [512, 256, 256]
+
+# AMP observation features
+amp_obs:
+  include_joint_pos: true
+  include_joint_vel: true
+  include_root_vel: true
+  include_root_angvel: true
+  include_ee_pos: true
+  include_ee_vel: false
+  ee_body_names: ['lfoot', 'rfoot', 'lhand', 'rhand']
+  root_body_id: 1
+
+# Transfer robustness
+robustness:
+  action_noise_std: 0.0   # 0.03 recommended for transfer robustness
+  substep_jitter: 0       # 1 = ±1 extra substep (simulates Unity timing jitter)
+  domain_randomization: false  # Randomize friction, mass, armature per env instance
+
+# Push perturbation config
+push:
+  enable: true
+  interval_range: [1.0, 10.0]    # G1: [5.0, 10.0]
+  magnitude_range: [-0.2, 0.2]  # G1: [0.1, 2.0]
+
+# Training settings
+training:
+  seed: 1
+  num_evals: 10
+  num_videos: 0         # Disabled — use the Viser viewer instead
+  save_checkpoint: true
+  keep_best_n: 1        # Keep only the N best checkpoints (by eval reward) + the latest
+
+# Early stopping (detect training failures and plateau)
+early_stopping:
+  enable: true
+  patience: 10              # Evals without improvement before stopping
+  min_improvement: 0.01     # Minimum relative reward improvement (1%)
+  max_loss: 1e6             # Maximum loss before divergence declared
+  check_nan: true           # Stop on NaN/Inf in metrics
+  check_plateau: true       # Stop on reward plateau
+  check_divergence: true    # Stop on loss explosion
+
+# Logging (TensorBoard only — event files in log dir, read by viewer)
+logging:
+  use_wandb: false
+  use_tensorboard: true
+  wandb_project: mjxrl
+  wandb_entity: null
+
+# Debug mode
+debug: false
+
+# Hydra configuration
+hydra:
+  run:
+    dir: ./logs/${now:%Y%m%d-%H%M%S}-${env.name}
+  sweep:
+    dir: ./logs/sweeps/${now:%Y%m%d-%H%M%S}
+    subdir: ${hydra.job.num}
