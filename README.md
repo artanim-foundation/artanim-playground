@@ -3,20 +3,20 @@
 # Artanim Playground
 
 
-This repository allows training physics-based controllers using GPU acceleration on a Linux machine. The resulting policies can then be used to control a rigged and textured character, which can be visualized on a website (including WebXR), or on Windows, MacOS or android through Unity3D. 
 
-The physics-based character animation controllers run on top of MuJoCo Playground, a popular toolkit to train humanoid characters to imitate motion capture clips. The controller policies implemented and tested are DeepMimic, AMP, ADD. Once trained, the policies run in Unity3D or in a web browser.
+Physics-based character animation on top of MuJoCo Playground: train
+humanoid characters to imitate motion capture clips with DeepMimic, AMP, ADD
+or a joystick command, then run the policies in Unity or in a web browser.
 
 Developed by the [Artanim Foundation](https://artanim.ch).
 
-<a href="https://artanim.ch"><img src="website/data/artanim_logo2.png" alt="Artanim"></a>
+<a href="https://artanim.ch"><img src="data/artanim_logo2.png" alt="Artanim"></a>
 
 ## Quick start
 
-The training pipeline has been tested mainly on a Ubuntu 24.04 computer with an NVIDIA GeForce RTX4090.
-
 ```bash
 uv sync --all-extras
+uv run python -m pytest tests/ -q
 uv run validation/eval_policy.py checkpoints/dm_mm_neutral --output-dir /tmp/replay
 ```
 
@@ -50,7 +50,7 @@ of the author(s) only and do not necessarily reflect those of the European
 Union or the granting authority. Neither the European Union nor the granting
 authority can be held responsible for them.
 
-<img src="website/data/logos_white.png" alt="funding logos">
+<img src="data/logos_white.png" alt="funding logos">
 
 
 

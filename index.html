@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bringing physics-based controller policies to virtual reality</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="A comparative study of different humanoid physics-based animation controllers loaded in virtual reality (Unity3D and webXR)">
+    <meta name="keywords" content="character animation, robotics, reinforcement learning, robot learning, AI robotics, virtual reality">
+    <meta name="author" content="Joan Llobera, Pierre Nagorny, Balint Hodossy, Valérie Juillard, Caecilia Charbonnier">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://artanim-foundation.github.io/artanim-playground/">
+
+    <!-- Google tag (gtag.js) -->
+    <!-- script async src="https://www.googletagmanager.com/gtag/js?id=G-1XJ0NHR591"></script -->
+    <!-- script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-1XJ0NHR591');
+    </script -->
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Bringing physics-based controller policies to virtual reality">
+    <meta property="og:description" content="A comparative study of different humanoid physics-based animation controllers loaded in virtual reality (Unity3D and webXR)">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://artanim-foundation.github.io/artanim-playground//">
+    <meta property="og:image" content="https://artanim-foundation.github.io/artanim-playground/data/hero_ll_happy_mirror.jpg">
+    <meta property="og:site_name" content="Bringing physics-based controller policies to virtual reality">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bringing physics-based controller policies to virtual reality">
+    <meta name="twitter:description" content="A comparative study of different humanoid physics-based animation controllers loaded in virtual reality (Unity3D and webXR)">
+    <meta name="twitter:image" content="https://artanim-foundation.github.io/artanim-playground/data/hero_ll_happy_mirror.jpg">
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ScholarlyArticle",
+      "headline": "Bringing physics-based controller policies to virtual reality",
+      "description": "A comparative study of different humanoid physics-based animation controllers loaded in virtual reality (Unity3D and webXR)",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Joan Llobera",
+          "affiliation": "Artanim Foundation"
+        },
+        {
+          "@type": "Person",
+          "name": "Pierre Nagorny",
+          "affiliation": "Artanim Foundation"
+        },
+        {
+          "@type": "Person",
+          "name": "Bálint Hodossy",
+          "affiliation": "Imperial College of London"
+        },
+        {
+          "@type": "Person",
+          "name": "Caecilia Charbonnier",
+          "affiliation": "Artanim Foundation"
+        }
+      ],
+      "datePublished": "2026",
+      "keywords": "Physics-based humanoid controllers, character animation, robotics, reinforcement learning, virtual reality",
+      "url": "https://artanim-foundation.github.io/artanim-playground"
+    }
+    </script>
+    
+    <title>Bringing physics-based controller policies to virtual reality</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+       
+        .arxiv-button {
+            display: inline-flex;
+            align-items: center;
+            background-color: #343a3f;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+        
+        .arxiv-button:hover {
+            background-color: #5a6268;
+            color: white;
+            text-decoration: none;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .arxiv-button img {
+            height: 20px;
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .arxiv-button i {
+            font-size: 18px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1 col-md-12">
+
+                <div class="text-center">
+                    <h2 class="mt-5"><b>Bringing physics-based controller policies to virtual reality</b></h2>
+                    <h4 class="mt-4 conf"><b>Pre-print</b></h4>
+
+                    <ul class="list-inline mt-4">
+                        <li class="list-inline-item">
+                            <a href="https://joanllobera.github.io/" target="_blank">Joan Llobera</a><sup>(a)</sup>
+                        </li>
+                        <li class="list-inline-item ml-4">
+                            <a href="https://a1rb4ck.github.io/" target="_blank">Pierre Nagorny</a><sup>(a)</sup>
+                        </li>
+                        <li class="list-inline-item ml-4">
+                            <a href="https://github.com/Balint-H" target="_blank">Bálint Hodossy</a><sup>(b)</sup>
+                        </li>
+
+                        <li class="list-inline-item ml-4">
+                            <a href="https://www.linkedin.com/in/valerie-juillard-a624ab6a/" target="_blank">Valérie Juillard</a><sup>(a)</sup>
+                        </li>
+                        <li class="list-inline-item ml-4">
+                            <a href="https://charbonnier.ch/" target="_blank">Caecilia Charbonnier</a><sup>(a)</sup>
+                        </li>
+                        <li class="mt-2">
+                            <sup>(a)</sup> Artanim Foundation, <sup>(b)</sup> Imperial College London  
+                        </li>
+                    </ul>
+                    <ul>
+                        <li class="mt-2">
+
+                               <a href="https://artanim.ch" target="_blank">  <img src="data/artanim_logo2.png" height="50" alt="Artanim logo."></a>
+                          
+                        </li>
+                    </ul>
+
+
+
+                    <!-- Paper Link Buttons -->
+                    <div class="mt-4">
+                        <a href="https://doi.org/10.48550/arXiv.2610.26278" target="_blank" class="arxiv-button">
+                          <img src="css/arxiv-logomark-small@2x.png"
+                               alt="arXiv"
+                               style="height: 1em; margin-right: 6px; vertical-align: middle;">
+                          arXiv
+                        <a href="" target="_blank" class="arxiv-button">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            Paper (submitted)
+                        </a>
+                        <a href="https://artanim.ch/artichar/" target="_blank" class="arxiv-button">
+                            <i class="bi bi-gear-wide"></i>
+                            Live Demo
+                        </a>
+                    </div>
+                    <div class="mt-4">
+                        <a href="https://github.com/artanim-foundation/artanim-playground" target="_blank" class="arxiv-button">
+                            <i class="bi bi-github"></i>
+                            Code (MJX)
+                        </a>
+                        <a href="https://github.com/artanim-foundation/artanim-playground" target="_blank" class="arxiv-button">
+                            <i class="bi bi-github"></i>
+                            Code (Modular Agents)
+                        </a>
+                        <a href="https://github.com/artanim-foundation/artanim-playground-animations" target="_blank" class="arxiv-button">
+                            <i class="bi bi-database-down"></i>
+                            Dataset
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Overview Figure Section -->
+   <div class="row mt-4" >
+
+
+
+                    <div class="col-lg-10 offset-lg-1">
+                        
+
+                        <h4 class="text-center">Overview</h4>
+                    <div class="col-lg-10 offset-lg-1">
+                        <p>
+                  The aim of this study is to assess the extent to which different strategies to train physics-based humanoid neural controllers can produce movement with a quality comparable to industrial videogame and virtual reality production processes.
+                        
+                        </p>
+                         <figure class="figure w-100 text-center">
+                            <img src="data/hero_ll_happy_mirror.jpg" class="figure-img img-fluid" alt="Character driven by a physics-based controller, compared to a reference animation (transparent).">
+                            <figcaption class="figure-caption">Figure 1: Character driven by a physics-based controller (solid), compared to the reference animation (transparent). Snapshots
+sampled at 0.5 s intervals. 
+
+                            </figcaption>
+                            
+                        </figure>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-lg-10 offset-lg-1">
+                        <h4 class="text-center">Abstract</h4>
+                <div class="col-lg-10 offset-lg-1">
+                        <p>
+                Nowadays, it is easy to set up any element of a VR experience so users can interact with it physically, except for interactive VR characters. Can we extend this to animated VR characters?
+  In this work, we studied whether physics-based character animation (PBCA) controllers can produce high-quality movement in VR-compatible environments (Unity3D, WebXR). We evaluated the quality of the results, as well as the losses at each stage of the processing pipeline: data ingest, training and inference. For data ingest, we computed accuracy metrics related to the retargeting method used. For training, we computed accuracy metrics related to different training policies and different training environments. We developed new JAX implementations of state-of-the-art PBCA controllers (DeepMimic, AMP and ADD) which can be trained in MuJoCo-MJX in minutes, 50 times faster than in a traditional CPU-based training environment. The benefit of these particular implementations is that the resulting control policies can be readily transferred to Unity3D and support cross-platform compilation, including Android, something critical for use in VR production. For inference, we tested these controller policies in Unity3D and WebXR. Our results suggest that DeepMimic and ADD trained in MuJoCo-MJX generate controller policies with better animation fidelity than other methods.
+  To simplify the comparison between controller policies, and different reference animations, we implemented an animation fidelity index (afi). Its results are analogous to other more common metrics, but  afi is more intuitive to interpret and thus simplifies the comparison of training methods across the successive stages of the processing pipeline.
+
+                        </p>
+                    </div>
+                
+
+
+                <!-- Method Figure Section -->
+                <div class="row mt-4">
+                    <div class="col-lg-10 offset-lg-1">
+                        <figure class="figure w-100 text-center">
+                 <video width="560"  height="315" autoplay muted loop id="myVideo">
+                    <source src="data/bringing_physics_chars_to_vr_anonymized.mp4" type="video/mp4">
+                        </video>
+                            <figcaption class="figure-caption">Figure 2: an overview of the contributions.  See also on  <a href="https://youtu.be/uv883mbqZS0" target="_blank">youTube</a>
+                                </figcaption>
+                        </figure>
+                    </div>
+                </div>
+<div class="row mt-4">
+                    <div class="col-lg-10 offset-lg-1">
+                     
+                        <figure class="figure w-100 text-center">
+                            <img src="data/training_pipelines2.png" class="figure-img img-fluid" alt="Overview of Vision-Language-Action Models Survey showing the transition from separate vision, language, and action models to unified VLA architectures for robotics applications">
+                            <figcaption class="figure-caption">Figure 3: Overview of the two training pipelines, the evaluation procedure and the  manual processes required for generating high-quality reference animation data. 
+
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+</div>
+
+
+
+                <!-- Getting Started -->
+   <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+                <div class="col-lg-10 offset-lg-1 mb-5">
+                           <h4 id="acknowledgments">Getting started</h4>
+                      <p>
+                        To see in Unity3D the results of training DeepMimic, AMP and ADD policies in MJX, simply download the Unity3D project in the 
+                        
+                         <a href="https://github.com/artanim-foundation/trained-in-MJX" target="_blank">Trained in MJX</a> repository. You can also clone it with the instruction:
+                      </br>  <code>
+> git clone  https://git>hub.com/artanim-foundation/trained-in-MJX.git
+                          
+</code>
+                    </p>
+                        <p>
+                        
+                        To retrain the existing MJX policies or train your own, load the outcome in Unity3D, or visualize them on a web viewer, clone the 
+                         <a href="https://github.com/artanim-foundation/artanim-playground" target="_blank">Artanim Playground</a> repository with all the submodules. On the command line this can be done with:
+                         </br>
+                    
+                          <code>
+> git clone --recurse-submodules https://github.com/artanim-foundation/artanim-playground.git
+                          
+</code></br> This will also include the Trained in MJX repository to load the results in Unity3D.
+                    </p>
+                        <p>
+                        
+                        To see the results of training DReCon and DeepMimic in Modular Agents, clone the repository
+                         <a href="https://github.com/artanim-foundation/trained-in-modular-agents" target="_blank">Trained in Modular Agents</a> repository. On the command line this can be done with:
+                        
+                   </br>
+                          <code>
+> git clone  https://github.com/artanim-foundation/trained-in-modular-agents.git
+                          </code>
+                        </br> This repository can also be used to retrain these policies, or new ones, in Unity3D (it is much slower than trianing in MJX, but no performant GPU is needed).
+                    
+                        <p>
+                        The rest of the instructions are in the README files of each repository.
+                    </p>
+
+                </div>
+
+
+
+
+                <!-- Live demo -->
+   <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+                <div class="col-lg-10 offset-lg-1 mb-5">
+                    <a href="https://artanim.ch/artichar/" target="_blank" class="arxiv-button">
+                            <i class="bi bi-gear-wide"></i>
+                            Live Demo
+                        </a>
+                      <p>
+                     The live demo was presented at the conference IEEE ISMAR 2026. More details can be found <a href="https://artanim.ch/2026/10/create-an-embodied-physics-controller-in-minutes/" target="_blank"> on this blog post.</a> 
+                    </p>
+                </div>
+
+
+
+                <!-- BibTeX -->
+                <div class="col-lg-10 offset-lg-1"><hr class="mt-5 mb-4"></div>
+                <div class="col-lg-10 offset-lg-1">
+                    <h4 id="bibtex">BibTeX</h4>
+                    <pre>
+@article{llobera-nagorny2026,
+  author={Joan Llobera and Pierre Nagorny and Balint Hodossy and Valérie Juillard and Caecilia Charbonnier},
+  journal={Pre-print},
+  title={Bringing physics-based controller policies to virtual reality},
+  volume={},
+  pages={},
+  year={2026},
+  doi={https://doi.org/10.48550/arXiv.2610.26278}
+}
+                    </pre>
+                </div>
+
+
+       
+                <!-- Acknowledgments -->
+
+      <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+                <div class="col-lg-10 offset-lg-1 mb-5">
+                    <h4 id="acknowledgments">Acknowledgments</h4>
+                     
+                    <p>
+                     
+                        Developed by the
+                         <a href="https://artanim.ch" target="_blank">Artanim Foundation</a>
+                        in the   <a href="https://artanim.ch/project/presence/" target="_blank">PRESENCE XR</a> project and the 
+                         <a href="https://artanim.ch/project/abc-space/" target="_blank">ABC-Space</a> project.
+                    </p>
+                    <p>
+
+            
+                         
+This work was co-funded by the European Union's Horizon Europe programme
+under grant agreement No 101135025 (PRESENCE XR), by the Swiss State Secretariat
+for Education, Research and Innovation (SERI, ref. 1131-52104), and by the
+Swiss National Science Foundation (SNSF) through the ABC-Space project (grant
+10000279).
+                    </p>
+                    <p><img src="data/seri.png" height="80" alt="SERI logo." ></p>
+                    <p><img src="data/EU_cofunded_logo.png" height="60" alt="EU logo."></p>
+                    <p><img src="data/SNF_logo_standard_web_color_pos_e.png" height="60" alt="SNF logo."></p>
+                </div>
+            </div>
+        
+                <!-- Contact -->
+                <div class="col-lg-10 offset-lg-1"><hr class="mt-4 mb-4"></div>
+                <div class="col-lg-10 offset-lg-1 mb-5">
+                    <h4 id="contact">Contact</h4>
+                    <p>
+                        If you have any questions or suggestions, feel free to contact research at artanim dot ch.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
