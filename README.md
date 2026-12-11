@@ -10,7 +10,7 @@ or a joystick command, then run the policies in Unity or in a web browser.
 
 Developed by the [Artanim Foundation](https://artanim.ch).
 
-<a href="https://artanim.ch"><img src="data/artanim_logo2.png" alt="Artanim"></a>
+<a href="https://artanim.ch"><img src="docs/data/artanim_logo2.png" alt="Artanim"></a>
 
 ## Quick start
 
@@ -50,7 +50,7 @@ of the author(s) only and do not necessarily reflect those of the European
 Union or the granting authority. Neither the European Union nor the granting
 authority can be held responsible for them.
 
-<img src="data/logos_white.png" alt="funding logos">
+<img src="docs/data/logos_white.png" alt="funding logos">
 
 
 
